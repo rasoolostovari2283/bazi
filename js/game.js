@@ -172,6 +172,7 @@ class GameEngine {
     this.initBootSplash();
 
     this.setGameState('menu');
+    this.updateMenuStats();
 
     // Optional autostart query param for automated testing
     try {
@@ -2412,7 +2413,21 @@ class GameEngine {
         this.weather = btn.dataset.weather;
         this.userSelectedWeather = btn.dataset.weather;
         window.particleSystem.setWeather(this.weather);
+        this.updateMenuStats();
       });
+    });
+
+    document.getElementById('btn-quick-garage')?.addEventListener('click', () => {
+      this.openGarage();
+    });
+
+    document.getElementById('btn-menu-report')?.addEventListener('click', () => {
+      this.openDiagnosticReport();
+    });
+
+    document.getElementById('btn-quick-missions')?.addEventListener('click', () => {
+      window.missionManager.renderMissionsUI();
+      document.getElementById('missions-screen')?.classList.remove('hidden');
     });
 
     document.getElementById('btn-play')?.addEventListener('click', () => {
@@ -2574,6 +2589,137 @@ class GameEngine {
     const hsEl = document.getElementById('menu-highscore');
     if (coinsEl) coinsEl.textContent = window.carManager.coins.toLocaleString();
     if (hsEl) hsEl.textContent = window.carManager.highScore.toLocaleString();
+
+    // 1. Update Left Column (Active Car Holo-Bay)
+    try {
+      const car = window.carManager.getCurrentCar();
+      const stats = window.carManager.getEffectiveStats(car);
+      const nameEl = document.getElementById('menu-car-name');
+      const classEl = document.getElementById('menu-car-class');
+      const spdEl = document.getElementById('menu-car-stat-speed');
+      const accEl = document.getElementById('menu-car-stat-accel');
+      const hndEl = document.getElementById('menu-car-stat-handling');
+      const nitEl = document.getElementById('menu-car-stat-nitro');
+
+      if (nameEl) nameEl.textContent = car.name;
+      if (classEl) classEl.textContent = car.category || 'Arcade Tuner';
+      if (spdEl) spdEl.textContent = `${Math.floor(stats.topSpeed)} km/h`;
+      if (accEl) accEl.textContent = stats.accel.toFixed(1);
+      if (hndEl) hndEl.textContent = stats.handling.toFixed(1);
+      if (nitEl) nitEl.textContent = `${stats.nitro.toFixed(1)}s`;
+
+      this.renderMenuCarPreview();
+    } catch (e) {}
+
+    // 2. Update Left Column (Driver Career & Safety Hub)
+    try {
+      if (this.seriousManager) {
+        const rep = this.seriousManager.compileFinalReport();
+        const rxEl = document.getElementById('menu-stat-reaction');
+        const dstEl = document.getElementById('menu-stat-distance');
+        const ecoEl = document.getElementById('menu-stat-eco');
+        if (rxEl) rxEl.textContent = `${rep.avgReactionMs} ms`;
+        if (dstEl) dstEl.textContent = `${rep.safeDistanceAdherence}%`;
+        if (ecoEl) ecoEl.textContent = `${rep.ecoAvg}%`;
+      }
+    } catch (e) {}
+
+    // 3. Update Right Column (Active Missions List)
+    try {
+      const mContainer = document.getElementById('menu-missions-list');
+      if (mContainer && window.missionManager && window.missionManager.missions) {
+        const uncompleted = window.missionManager.missions.filter(m => !m.completed).slice(0, 3);
+        if (uncompleted.length > 0) {
+          mContainer.innerHTML = uncompleted.map(m => {
+            const pct = Math.min(100, Math.round(((m.progress || 0) / m.target) * 100));
+            return `
+              <div class="mini-mission-row">
+                <div class="mini-m-title-row">
+                  <span class="mini-m-name">${m.title}</span>
+                  <span class="mini-m-reward">+${m.reward} 💰</span>
+                </div>
+                <div class="mini-m-desc">${m.desc} (${m.progress || 0}/${m.target})</div>
+                <div class="mini-m-bar-outer"><div class="mini-m-bar-inner" style="width: ${pct}%;"></div></div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    } catch (e) {}
+
+    // 4. Update Right Column (Highway Intel Surface Condition)
+    try {
+      const roadIntel = document.getElementById('menu-intel-road');
+      if (roadIntel) {
+        if (this.weather === 'rain') {
+          roadIntel.textContent = 'بارانی و لغزنده (Grip 65%)';
+          roadIntel.style.color = '#00f2ff';
+        } else if (this.weather === 'sunset') {
+          roadIntel.textContent = 'غروب آفتاب با دید عالی (Grip 95%)';
+          roadIntel.style.color = '#ff9900';
+        } else {
+          roadIntel.textContent = 'خشک شبانه و پایدار (Grip 99%)';
+          roadIntel.style.color = '#00ff88';
+        }
+      }
+    } catch (e) {}
+  }
+
+  renderMenuCarPreview() {
+    const canvas = document.getElementById('menu-car-preview-canvas');
+    if (!canvas || canvas.clientWidth === 0 || canvas.clientHeight === 0) return;
+
+    const targetW = canvas.clientWidth * 2;
+    const targetH = canvas.clientHeight * 2;
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+
+    const car = window.carManager.getCurrentCar();
+    const color = window.carManager.getCarColor(car.id);
+    const underglow = window.carManager.getCarUnderglow(car.id);
+
+    const cx = canvas.clientWidth / 2;
+    const cy = canvas.clientHeight / 2;
+
+    // Glowing cyber neon showroom pad
+    ctx.save();
+    ctx.translate(cx, cy);
+    const radGlow = ctx.createRadialGradient(0, 0, 10, 0, 0, 75);
+    radGlow.addColorStop(0, underglow || '#00f2ff');
+    radGlow.addColorStop(0.5, 'rgba(0, 242, 255, 0.1)');
+    radGlow.addColorStop(1, 'transparent');
+    ctx.fillStyle = radGlow;
+    ctx.fillRect(-90, -50, 180, 100);
+
+    // Neon floor ring
+    ctx.strokeStyle = 'rgba(0, 242, 255, 0.35)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 72, 38, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Draw active car
+    drawCar(ctx, 0, 0, car.width, car.length, color, {
+      defaultColor: car.defaultColor,
+      underglow: underglow,
+      isBraking: false,
+      hasNitro: false,
+      style: car.style,
+      spriteKey: car.spriteKey,
+      headlights: true,
+      steerAngle: 0,
+      isPolice: car.style === 'police',
+      policeStrobe: 0,
+      health: 100,
+      lowSpec: this.lowSpecMode
+    });
+    ctx.restore();
   }
 
   openGarage() {

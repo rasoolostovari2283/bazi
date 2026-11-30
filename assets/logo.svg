@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="100%" height="100%">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="cyberCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#00f2ff"/>
+      <stop offset="70%" stop-color="#0088ff"/>
+      <stop offset="100%" stop-color="#0033aa"/>
+    </linearGradient>
+
+    <linearGradient id="cyberPink" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#ff0077"/>
+      <stop offset="80%" stop-color="#aa0055"/>
+      <stop offset="100%" stop-color="#ffaa00"/>
+    </linearGradient>
+
+    <linearGradient id="goldPlate" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffe600"/>
+      <stop offset="50%" stop-color="#ff9900"/>
+      <stop offset="100%" stop-color="#ff3300"/>
+    </linearGradient>
+
+    <linearGradient id="metalWing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e2640"/>
+      <stop offset="50%" stop-color="#0e1526"/>
+      <stop offset="100%" stop-color="#060912"/>
+    </linearGradient>
+
+    <!-- Neon Glow Filters -->
+    <filter id="neonCyanGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur1"/>
+      <feGaussianBlur stdDeviation="8" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="neonPinkGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur1"/>
+      <feGaussianBlur stdDeviation="6" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .cyber-title {
+      font-family: 'Orbitron', 'Rajdhani', 'Impact', sans-serif;
+      font-weight: 900;
+      font-size: 58px;
+      letter-spacing: 7px;
+      text-anchor: middle;
+      font-style: italic;
+    }
+    .persian-badge {
+      font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+    .en-sub {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 5px;
+    }
+  </style>
+
+  <!-- Background Cyber Crest Wings -->
+  <g opacity="0.95">
+    <!-- Left Wing -->
+    <path d="M 170 36 L 50 48 L 90 76 L 190 62 Z" fill="url(#metalWing)" stroke="#00f2ff" stroke-width="1.2" opacity="0.8"/>
+    <path d="M 195 64 L 75 78 L 110 98 L 220 84 Z" fill="url(#metalWing)" stroke="#00f2ff" stroke-width="1.2" opacity="0.6"/>
+    <path d="M 60 49 L 30 52 L 50 68 L 80 65 Z" fill="#00f2ff" opacity="0.4" filter="url(#neonCyanGlow)"/>
+
+    <!-- Right Wing -->
+    <path d="M 470 36 L 590 48 L 550 76 L 450 62 Z" fill="url(#metalWing)" stroke="#ff0077" stroke-width="1.2" opacity="0.8"/>
+    <path d="M 445 64 L 565 78 L 530 98 L 420 84 Z" fill="url(#metalWing)" stroke="#ff0077" stroke-width="1.2" opacity="0.6"/>
+    <path d="M 580 49 L 610 52 L 590 68 L 560 65 Z" fill="#ff0077" opacity="0.4" filter="url(#neonPinkGlow)"/>
+  </g>
+
+  <!-- Central Speed Emblem -->
+  <g transform="translate(320, 26)">
+    <!-- Speed Polygon Shield -->
+    <polygon points="0,-18 32,4 20,24 -20,24 -32,4" fill="#090d1c" stroke="#00f2ff" stroke-width="2" filter="url(#neonCyanGlow)"/>
+    <polygon points="0,-14 26,4 16,20 -16,20 -26,4" fill="none" stroke="#ff0077" stroke-width="1.5" opacity="0.9"/>
+    
+    <!-- Neon Tachometer Chevron -->
+    <path d="M -12 12 L 0 -8 L 12 12" fill="none" stroke="url(#goldPlate)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="8" r="3.5" fill="#00f2ff" filter="url(#neonCyanGlow)"/>
+  </g>
+
+  <!-- Main Title: SHABGARD -->
+  <!-- Shadow Glow -->
+  <text x="320" y="96" class="cyber-title" fill="#ff0077" filter="url(#neonPinkGlow)" opacity="0.75">SHABGARD</text>
+  <!-- Foreground Crisp Text with Gradient -->
+  <text x="320" y="94" class="cyber-title" fill="url(#cyberCyan)" stroke="#090d1c" stroke-width="3" paint-order="stroke fill" filter="url(#neonCyanGlow)">SHABGARD</text>
+  <text x="320" y="94" class="cyber-title" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.9">SHABGARD</text>
+
+  <!-- Speed Glitch Slices -->
+  <line x1="160" y1="84" x2="480" y2="84" stroke="#ffffff" stroke-width="1" opacity="0.35" stroke-dasharray="24 8 8 16 48 12"/>
+
+  <!-- Subtitle Bar Container -->
+  <g transform="translate(320, 126)">
+    <!-- Pill Background -->
+    <rect x="-195" y="-14" width="390" height="28" rx="14" fill="#060914" stroke="rgba(0, 242, 255, 0.4)" stroke-width="1.5"/>
+    <rect x="-191" y="-10" width="382" height="20" rx="10" fill="rgba(14, 21, 44, 0.6)"/>
+
+    <!-- Left Cyan Dot, Right Magenta Dot -->
+    <circle cx="-178" cy="0" r="3.5" fill="#00f2ff" filter="url(#neonCyanGlow)"/>
+    <circle cx="178" cy="0" r="3.5" fill="#ff0077" filter="url(#neonPinkGlow)"/>
+
+    <!-- English Subtitle -->
+    <text x="-70" y="4" class="en-sub" fill="#00f2ff" text-anchor="middle">NEON HIGHWAY</text>
+
+    <!-- Divider Diamond -->
+    <polygon points="5,-4 9,0 5,4 1,0" fill="#ffe600" opacity="0.9"/>
+
+    <!-- Persian Subtitle -->
+    <text x="75" y="4.5" class="persian-badge" fill="#ffffff" text-anchor="middle">گشت شبانه اتوبان</text>
+  </g>
+</svg>
