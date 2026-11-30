@@ -1051,16 +1051,20 @@
         </div>
 
         <p>
-          ماشین وضعیت مرکزی بازی (<span class="code-inline">GameEngine.setGameState</span>) شش وضعیت مجزا را مدیریت کرده و به‌صورت همگام با صفت <span class="code-inline">data-state</span> روی بدنه صفحه نگهداری می‌کند: <strong>عنوان اصلی</strong> (<span class="code-inline">title</span>)، <strong>مسابقه فعال</strong> (<span class="code-inline">playing</span>)، <strong>توقف موقت</strong> (<span class="code-inline">paused</span>)، <strong>تکمیل مرحله</strong> (<span class="code-inline">stage_clear</span>)، <strong>پایان بازی</strong> (<span class="code-inline">gameover</span>) و <strong>گاراژ</strong> (<span class="code-inline">garage</span>).
+          ماشین وضعیت مرکزی بازی (<span class="code-inline">GameEngine.setGameState</span>) وضعیت‌های مجزا را مدیریت کرده و به‌صورت همگام با صفت <span class="code-inline">data-state</span> روی بدنه صفحه نگهداری می‌کند: <strong>عنوان اصلی و مرکز فرماندهی</strong> (<span class="code-inline">menu</span>)، <strong>مسابقه فعال</strong> (<span class="code-inline">playing</span>)، <strong>توقف موقت</strong> (<span class="code-inline">paused</span>)، <strong>تکمیل مرحله</strong> (<span class="code-inline">stage_clear</span>)، <strong>پایان بازی</strong> (<span class="code-inline">game_over</span>)، <strong>گاراژ</strong> (<span class="code-inline">garage</span>) و <strong>تیتراژ پایانی تعاملی</strong> (<span class="code-inline">outro</span>).
+        </p>
+
+        <p>
+          <strong>طراحی داشبورد ۳ ستونه منوی آغازین (Command Dashboard):</strong> در نسخه جدید، صفحه شروع بازی به یک مرکز فرماندهی تمام‌صفحه و باابهت ارتقا یافته است؛ در پس‌زمینه کاور سینمایی متحرک نئو-توکیو قرار دارد و محتوا در ۳ ستون شیشه‌ای با افکت بلور (Glassmorphism) چیده شده است: ستون چپ شامل مرکز پایش مأموریت‌ها و رادار زنده وضعیت اتوبان است، ستون وسط شامل لوگوی نئونی متحرک شبگرد، دکمه‌های حالت مسابقه و تنظیمات است و ستون راست شامل ویترین هولوگرافیک خودروی فعال با نورپردازی کف و خلاصه کارنامه رانندگی جدی (+A) به همراه معرفی رسمی اعضای تیم توسعه می‌باشد.
         </p>
 
         <figure class="figure-plate">
-          <div class="figure-frame" data-zoom="تصویر ۲ — منوی اصلی بازی شامل انتخاب حالت مسابقه، آب‌وهوا، کلیدهای سریع دسکتاپ و دسترسی به گاراژ و مأموریت‌ها">
-            <img src="docs/screenshots/01-title-menu.png" alt="صفحه منوی اصلی بازی شبگرد" referrerpolicy="no-referrer">
+          <div class="figure-frame" data-zoom="تصویر ۲ — داشبورد فرماندهی عریض ۳ ستونه منوی اصلی بازی شامل کاور سینمایی نئو-توکیو، پیش‌نمایش هولوگرافیک خودروی فعال، کارنامه رانندگی جدی، مأموریت‌ها، رادار ترافیک و معرفی اعضای تیم سازنده">
+            <img src="docs/screenshots/01-title-menu.png" alt="صفحه منوی اصلی پیشرفته بازی شبگرد" referrerpolicy="no-referrer">
           </div>
           <figcaption class="figure-caption">
-            <span><strong>تصویر ۲.</strong> صفحه آغازین بازی (Title Screen) با کارت مرکزی خوانا، انتخاب حالت مسابقه، انتخاب آب‌وهوا، خلاصه کلیدهای دسکتاپ و اعتبار تیم توسعه.</span>
-            <span>صفحه عنوان · ۱۴۴۰×۹۰۰</span>
+            <span><strong>تصویر ۲.</strong> مرکز فرماندهی و منوی آغازین عریض ۳ ستونه (Widescreen 3-Column Command Dashboard) شامل کاور سینمایی متحرک، ویترین هولوگرافیک خودروی فعال با نورپردازی Underglow، کارنامه رانندگی جدی، مأموریت‌های فعال و اعتبار تیم سازنده.</span>
+            <span>صفحه عنوان · ۱۹۲۰×۱۰۸۰</span>
           </figcaption>
         </figure>
       </section>
@@ -1157,6 +1161,21 @@
             </div>
           </div>
         </div>
+
+        <h3>۳.۳. سیستم شمارش معکوس سینمایی و چراغ‌های مسابقه‌ای استارت (Race Start Countdown)</h3>
+        <p>
+          پیش از ورود به جریان پرسرعت مسابقه، یک سکانس شمارش معکوس ۳ ثانیه‌ای با چراغ‌های سه‌گانه متحرک و افکت مقیاس بزرگ ارقام (<span class="code-inline">isIntroCountdown</span>) اجرا می‌شود که آدرنالین اولیه مسابقه را تأمین می‌کند. در حین شمارش معکوس، دود چرخ‌های خودرو با انیمیشن ذرات شبیه‌سازی می‌شود و بازیکن می‌تواند در صورت تمایل با فشردن کلید <kbd>SPACE</kbd> یا کلیک روی صفحه، سکانس را فوراً رد کند (<span class="code-inline">skipIntroCountdown</span>) و به اتوبان وارد شود.
+        </p>
+
+        <figure class="figure-plate">
+          <div class="figure-frame" data-zoom="تصویر ۳ — شمارش معکوس مسابقه و چراغ‌های استارت ۳-۲-۱ با انیمیشن زوم و امکان اسکیپ سریع">
+            <img src="docs/screenshots/12-start-countdown.png" alt="شمارش معکوس مسابقه و چراغ‌های استارت شبگرد" referrerpolicy="no-referrer">
+          </div>
+          <figcaption class="figure-caption">
+            <span><strong>تصویر ۳.</strong> سکانس شمارش معکوس سینمایی ۳-۲-۱ همراه با انیمیشن چراغ‌های مسابقه‌ای، انیمیشن دود استارت خودرو و قابلیت رد کردن سریع (Skip) با کلید Space.</span>
+            <span>استارت مسابقه · ۱۹۲۰×۱۰۸۰</span>
+          </figcaption>
+        </figure>
       </section>
 
       <!-- CHAPTER 4: SERIOUS GAME -->
@@ -1203,19 +1222,19 @@
 
         <div class="figure-grid-2">
           <figure class="figure-plate">
-            <div class="figure-frame" data-zoom="تصویر ۳ — نمای زنده حالت بازی جدی: پنل رانندگی سبز (Eco)، سنجش زمان عکس‌العمل میلی‌ثانیه‌ای و کادر هوشمند فاصله طولی">
+            <div class="figure-frame" data-zoom="تصویر ۴ — نمای زنده حالت بازی جدی: پنل رانندگی سبز (Eco)، سنجش زمان عکس‌العمل میلی‌ثانیه‌ای و کادر هوشمند فاصله طولی">
               <img src="docs/screenshots/09-serious-mode-hud.png" alt="نمای بازی جدی و تله‌متری عکس‌العمل" referrerpolicy="no-referrer">
             </div>
             <figcaption class="figure-caption">
-              <span><strong>تصویر ۳.</strong> اجرای زنده حالت Serious Game با ثبت واکنش ۳۱۵ میلی‌ثانیه و پایش فاصله ایمن.</span>
+              <span><strong>تصویر ۴.</strong> اجرای زنده حالت Serious Game با ثبت واکنش ۳۱۵ میلی‌ثانیه و پایش فاصله ایمن.</span>
             </figcaption>
           </figure>
           <figure class="figure-plate">
-            <div class="figure-frame" data-zoom="تصویر ۴ — کارنامه تخصصی قابل چاپ (نسخه استاد) با گرید A+، محاسبه مسافت توقف فیزیکی و لاگ خطرات">
+            <div class="figure-frame" data-zoom="تصویر ۵ — کارنامه تخصصی قابل چاپ (نسخه استاد) با گرید A+، محاسبه مسافت توقف فیزیکی و لاگ خطرات">
               <img src="docs/screenshots/10-serious-report.png" alt="کارنامه رسمی ارزیابی رانندگی تدافعی" referrerpolicy="no-referrer">
             </div>
             <figcaption class="figure-caption">
-              <span><strong>تصویر ۴.</strong> کارنامه رسمی تحلیلی پایان آزمون با محاسبه فیزیکی مسافت توقف و جدول لاگ خطرات.</span>
+              <span><strong>تصویر ۵.</strong> کارنامه رسمی تحلیلی پایان آزمون با محاسبه فیزیکی مسافت توقف و جدول لاگ خطرات.</span>
             </figcaption>
           </figure>
         </div>
@@ -1258,11 +1277,11 @@
         </ul>
 
         <figure class="figure-plate">
-          <div class="figure-frame" data-zoom="تصویر ۵ — اسلوموشن ماتریسی فعال با رد شبح (Ghost Trail)، وینیت آبی و قفل لیزری هک سایبری روی خودروی SUV">
+          <div class="figure-frame" data-zoom="تصویر ۶ — اسلوموشن ماتریسی فعال با رد شبح (Ghost Trail)، وینیت آبی و قفل لیزری هک سایبری روی خودروی SUV">
             <img src="docs/screenshots/03-gameplay-slowmo.png" alt="فعال‌سازی اسلوموشن ماتریسی و قفل هدف هک سایبری" referrerpolicy="no-referrer">
           </div>
           <figcaption class="figure-caption">
-            <span><strong>تصویر ۵.</strong> نمایش زنده مکانیک‌های سایبری: فعال‌سازی SHIFT، رد شبح خودرو در مانور <span dir="ltr">-0.99 G</span>، خط لیزری قفل هدف و وضعیت «قفل شده: هک لاین [E]» در اسکنر سمت راست.</span>
+            <span><strong>تصویر ۶.</strong> نمایش زنده مکانیک‌های سایبری: فعال‌سازی SHIFT، رد شبح خودرو در مانور <span dir="ltr">-0.99 G</span>، خط لیزری قفل هدف و وضعیت «قفل شده: هک لاین [E]» در اسکنر سمت راست.</span>
             <span>Bullet-Time + Cyber Lock</span>
           </figcaption>
         </figure>
@@ -1393,6 +1412,28 @@
           <li><strong>خوشه مرکزی پایین:</strong> نوار «توان سایبری» با فاصله ایمن بالای باکس سرعت‌سنج دیجیتال چیده شده و گیج دوام (<span class="code-inline">HP</span>) در چپ و نیتروژن در راست متقارن هستند.</li>
         </ul>
 
+        <figure class="figure-plate">
+          <div class="figure-frame" data-zoom="تصویر ۷ — نمای دوربین سه‌بعدی تمام‌صفحه تعقیبی (cam-3d-out) با پوشش ۱۰۰ درصدی صفحه نمایش از لبه تا لبه">
+            <img src="docs/screenshots/11-fullscreen-3d-camera.png" alt="دوربین سه‌بعدی تمام‌صفحه بازی شبگرد" referrerpolicy="no-referrer">
+          </div>
+          <figcaption class="figure-caption">
+            <span><strong>تصویر ۷.</strong> دوربین سه‌بعدی تعقیبی تمام‌صفحه (Full-Screen 3D Perspective): پوشش ۱۰۰ درصدی مانیتور از کرانه تا کرانه با جاده، خط افق و آسمان‌خراش‌های نئو-توکیو همراه با پنل‌های تله‌متری و اسکنر در طرفین.</span>
+            <span>دوربین سه‌بعدی · ۱۹۲۰×۱۰۸۰</span>
+          </figcaption>
+        </figure>
+
+        <h3>۷.۲. مهندسی دوربین سه‌بعدی تمام‌صفحه و غوطه‌ورکننده (Full-Screen 3D Perspective)</h3>
+        <p>
+          در نسخه‌های اولیه، استفاده از زاویه چرخش تند (۵۵ درجه) و فاصله کانونی کوتاه موجب می‌شد لبه بالایی بوم نقاشی در حدود میانه صفحه (ارتفاع ۴۲۰ پیکسل) به اتمام برسد و نیمه بالایی نمایشگر به صورت یک فضای خالی سیاه باقی بماند. در نسخه جدید، معماری پرسپکتیو سه‌بعدی (<span class="code-inline">cam-3d-out</span>) با بازطراحی کامل ماتریس تبدیل CSS3D بازمهندسی شد:
+        </p>
+        <div class="formula-grid">
+          <div class="formula-card">
+            <div class="formula-title">ماتریس پرسپکتیو و پوشش ۱۰۰٪ تمام‌صفحه</div>
+            <div class="formula-expr">perspective: 1000px · transform-origin: 50% 100%<br>transform: rotateX(22deg) scaleY(2.6) scaleX(2.3)</div>
+            <p class="formula-note">امتداد لبه بالایی بوم تا فراسوی مرز بالای مانیتور (Y &le; 0) و گسترش افقی تا فراتر از کناره‌ها، که پوشش لبه‌به‌لبه و غوطه‌وری کامل را بدون کوچک‌ترین کات‌شدگی یا افت فریم تضمین می‌کند.</p>
+          </div>
+        </div>
+
         <div class="mobile-showcase">
           <div>
             <h3>تجربه واکنش‌گرا در صفحه‌نمایش‌های کوچک و موبایل</h3>
@@ -1403,7 +1444,7 @@
               <strong>تأیید هندسی در مرورگر:</strong> در تست خودکار ابعاد <span class="code-inline">390×844</span>، حاشیه چپ و راست دقیقاً ۶ پیکسل، فاصله بین گیج‌ها ۱۲ پیکسل و میزان سرریز یا تداخل صفر ثبت شده است.
             </p>
           </div>
-          <div class="mobile-frame" data-zoom="تصویر ۶ — نمای موبایل واکنش‌گرا در ابعاد ۳۹۰×۸۴۴ بدون هیچ‌گونه هم‌پوشانی یا بریدگی در گیج‌های پایین">
+          <div class="mobile-frame" data-zoom="تصویر ۸ — نمای موبایل واکنش‌گرا در ابعاد ۳۹۰×۸۴۴ بدون هیچ‌گونه هم‌پوشانی یا بریدگی در گیج‌های پایین">
             <img src="docs/screenshots/08-mobile-responsive.png" alt="نمای واکنش‌گرا در ابعاد موبایل" referrerpolicy="no-referrer">
           </div>
         </div>
@@ -1549,11 +1590,11 @@
         </p>
 
         <figure class="figure-plate">
-          <div class="figure-frame" data-zoom="تصویر ۷ — نمایشگاه گاراژ با خودروی Tokyo RX-Drift، برش خودکار اسپرایت، نور بیضوی زیر شاسی و پالت رنگ بدنه">
+          <div class="figure-frame" data-zoom="تصویر ۹ — نمایشگاه گاراژ با خودروی Tokyo RX-Drift، برش خودکار اسپرایت، نور بیضوی زیر شاسی و پالت رنگ بدنه">
             <img src="docs/screenshots/06-garage-tuning.png" alt="صفحه گاراژ و شخصی‌سازی خودروها" referrerpolicy="no-referrer">
           </div>
           <figcaption class="figure-caption">
-            <span><strong>تصویر ۷.</strong> نمای گاراژ: نمایشگر زنده خودرو با برش دقیق حاشیه‌های سیاه، اعمال واقعی رنگ انتخابی روی بدنه، نوارهای شاخص فنی و دکمه‌های ارتقا.</span>
+            <span><strong>تصویر ۹.</strong> نمای گاراژ: نمایشگر زنده خودرو با برش دقیق حاشیه‌های سیاه، اعمال واقعی رنگ انتخابی روی بدنه، نوارهای شاخص فنی و دکمه‌های ارتقا.</span>
             <span>گاراژ و تیونینگ · ۱۴۴۰×۹۰۰</span>
           </figcaption>
         </figure>
@@ -1598,19 +1639,19 @@
 
         <div class="figure-grid-2">
           <figure class="figure-plate">
-            <div class="figure-frame" data-zoom="تصویر ۸ — مرحله ۲ (طوفان ساحلی) با باران مایل، چسبندگی 74% WET و قفل اسکنر سایبری">
+            <div class="figure-frame" data-zoom="تصویر ۱۰ — مرحله ۲ (طوفان ساحلی) با باران مایل، چسبندگی 74% WET و قفل اسکنر سایبری">
               <img src="docs/screenshots/04-gameplay-rain.png" alt="گیم‌پلی در هوای بارانی شدید" referrerpolicy="no-referrer">
             </div>
             <figcaption class="figure-caption">
-              <span><strong>تصویر ۸.</strong> مرحله ۲ (هوای بارانی) با چسبندگی ۷۴٪ خیس و رگبار باران.</span>
+              <span><strong>تصویر ۱۰.</strong> مرحله ۲ (هوای بارانی) با چسبندگی ۷۴٪ خیس و رگبار باران.</span>
             </figcaption>
           </figure>
           <figure class="figure-plate">
-            <div class="figure-frame" data-zoom="تصویر ۹ — مرحله ۳ (تعقیب کوهستان) در غروب نئونی با حالت دوطرفه، خط دوبل زرد و سطح خطر ۵ ستاره">
+            <div class="figure-frame" data-zoom="تصویر ۱۱ — مرحله ۳ (تعقیب کوهستان) در غروب نئونی با حالت دوطرفه، خط دوبل زرد و سطح خطر ۵ ستاره">
               <img src="docs/screenshots/05-gameplay-sunset.png" alt="گیم‌پلی در غروب آفتاب و حالت دوطرفه" referrerpolicy="no-referrer">
             </div>
             <figcaption class="figure-caption">
-              <span><strong>تصویر ۹.</strong> مرحله ۳ (غروب آفتاب) در حالت دوطرفه و سطح خطر ۵ ستاره.</span>
+              <span><strong>تصویر ۱۱.</strong> مرحله ۳ (غروب آفتاب) در حالت دوطرفه و سطح خطر ۵ ستاره.</span>
             </figcaption>
           </figure>
         </div>
@@ -1725,11 +1766,11 @@
         </div>
 
         <figure class="figure-plate">
-          <div class="figure-frame" data-zoom="تصویر ۱۰ — پنجره مأموریت‌ها و آمار تجمعی راننده شامل تعداد مسابقات، مسافت کل و بالاترین سرعت">
+          <div class="figure-frame" data-zoom="تصویر ۱۲ — پنجره مأموریت‌ها و آمار تجمعی راننده شامل تعداد مسابقات، مسافت کل و بالاترین سرعت">
             <img src="docs/screenshots/07-missions.png" alt="صفحه مأموریت‌ها و دستاوردها" referrerpolicy="no-referrer">
           </div>
           <figcaption class="figure-caption">
-            <span><strong>تصویر ۱۰.</strong> پنجره مأموریت‌ها و آمار تجمعی راننده؛ پیشرفت مأموریت فعال به‌صورت همزمان در پنل سمت راست HUD نمایش داده می‌شود.</span>
+            <span><strong>تصویر ۱۲.</strong> پنجره مأموریت‌ها و آمار تجمعی راننده؛ پیشرفت مأموریت فعال به‌صورت همزمان در پنل سمت راست HUD نمایش داده می‌شود.</span>
             <span>مأموریت‌ها و آمار · ۱۴۴۰×۹۰۰</span>
           </figcaption>
         </figure>
@@ -1843,6 +1884,21 @@
             </tbody>
           </table>
         </div>
+
+        <h3>۱۴.۲. تیتراژ پایانی تعاملی و صفحه تقدیر از سازندگان (Interactive Cinematic Outro)</h3>
+        <p>
+          به منظور تکمیل استاندارد پروداکشن بازی‌های تجاری، یک صفحه تیتراژ سینمایی تعاملی (<span class="code-inline">game-outro-screen</span>) طراحی شده است. این صفحه با پیمایش متحرک اتوبان شبانه نئو-توکیو در پس‌زمینه (با سرعت ۳۰۰ پیکسل بر ثانیه)، کارت شیشه‌ای بلورین معرفی اعضای تیم توسعه، نقش‌های تخصصی و فناوری‌های به کار رفته در پروژه را به نمایش می‌گذارد. بازیکن می‌تواند در هر لحظه با فشردن کلید <kbd>ESC</kbd> یا دکمه بازگشت به منوی اصلی بازگردد.
+        </p>
+
+        <figure class="figure-plate">
+          <div class="figure-frame" data-zoom="تصویر ۱۳ — تیتراژ تعاملی و سینمایی پایانی بازی (Cinematic Outro) با پیمایش متحرک اتوبان و معرفی رسمی اعضای تیم سازنده">
+            <img src="docs/screenshots/13-cinematic-outro.png" alt="تیتراژ پایانی و معرفی سازندگان بازی شبگرد" referrerpolicy="no-referrer">
+          </div>
+          <figcaption class="figure-caption">
+            <span><strong>تصویر ۱۳.</strong> صفحه تیتراژ پایانی و تقدیر از سازندگان (Interactive Outro): پیمایش روان بزرگراه شبانه و کارت شیشه‌ای معرفی نقش‌های تخصصی تیم توسعه بازی.</span>
+            <span>تیتراژ پایانی · ۱۹۲۰×۱۰۸۰</span>
+          </figcaption>
+        </figure>
 
         <div class="pull-quote">
           «شبگرد: بزرگراه نئونی نشان می‌دهد که با معماری مهندسی‌شده، بهینه‌سازی دقیق چرخه رندر و ترکیب خلاقانه مکانیک‌های تاکتیکی، می‌توان بدون وابستگی به موتورهای تجاری سنگین، تجربه‌ای ۶۰ فریم، چشم‌نواز و حرفه‌ای خلق کرد.»
