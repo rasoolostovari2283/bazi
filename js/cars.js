@@ -263,8 +263,16 @@ function initCarSprites() {
         optCtx.drawImage(off, sx, sy, sw, sh, 0, 0, targetW, targetH);
 
         CAR_PROCESSED_SPRITES[key] = optCanvas;
+        if (window.game && typeof window.game.renderMenuCarPreview === 'function') {
+          window.game.renderMenuCarPreview();
+        }
+        window.dispatchEvent(new CustomEvent('carspritesloaded', { detail: { key } }));
       } catch (e) {
         CAR_PROCESSED_SPRITES[key] = img;
+        if (window.game && typeof window.game.renderMenuCarPreview === 'function') {
+          window.game.renderMenuCarPreview();
+        }
+        window.dispatchEvent(new CustomEvent('carspritesloaded', { detail: { key } }));
       }
     };
     img.onerror = () => {
@@ -502,10 +510,32 @@ function drawCar(ctx, x, y, width, length, color, options = {}) {
   if (sprite && (sprite.complete === undefined || sprite.complete || sprite instanceof HTMLCanvasElement)) {
     ctx.drawImage(sprite, -halfW, -halfL, width, length);
   } else {
+    // Detailed cyberpunk vector sports vehicle fallback
     ctx.fillStyle = color || '#00f2ff';
     ctx.beginPath();
-    ctx.roundRect(-halfW, -halfL, width, length, 10);
+    ctx.roundRect(-halfW, -halfL, width, length, 8);
     ctx.fill();
+
+    // Dark tinted cockpit & windshield
+    ctx.fillStyle = 'rgba(8, 14, 28, 0.9)';
+    ctx.beginPath();
+    ctx.roundRect(-halfW + 4, -halfL + 14, width - 8, length * 0.45, 4);
+    ctx.fill();
+
+    // Carbon roof stripes / aero lines
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
+    ctx.fillRect(-2, -halfL + 16, 4, length * 0.4);
+
+    // Rear spoiler
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(-halfW + 4, halfL - 10, width - 8, 5);
+
+    // Wheels
+    ctx.fillStyle = '#111624';
+    ctx.fillRect(-halfW - 3, -halfL + 14, 4, 18);
+    ctx.fillRect(halfW - 1, -halfL + 14, 4, 18);
+    ctx.fillRect(-halfW - 3, halfL - 28, 4, 18);
+    ctx.fillRect(halfW - 1, halfL - 28, 4, 18);
   }
 
   // 4. Crisp Headlight Bulbs

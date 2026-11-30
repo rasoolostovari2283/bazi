@@ -171,6 +171,10 @@ class GameEngine {
     this.introTimeouts = [];
     this.initBootSplash();
 
+    window.addEventListener('carspritesloaded', () => {
+      this.renderMenuCarPreview();
+    });
+
     this.setGameState('menu');
     this.updateMenuStats();
 
@@ -1378,6 +1382,13 @@ class GameEngine {
         this.roadOffset = (this.roadOffset + (this.gameState === 'outro' ? 300 : 220) * dt) % 80;
         this.bgOffset = (this.bgOffset + (this.gameState === 'outro' ? 32 : 22) * dt) % this.viewW;
         window.particleSystem.update(0, 0, this.viewW, this.viewH, (y) => this.getRoadX(y), dt);
+        if (this.gameState === 'menu') {
+          this.menuPreviewAccum = (this.menuPreviewAccum || 0) + dt;
+          if (this.menuPreviewAccum >= 0.1) {
+            this.menuPreviewAccum = 0;
+            this.renderMenuCarPreview();
+          }
+        }
       } else if (this.gameState === 'garage') {
         this.garagePreviewAccum += dt;
         if (this.garagePreviewAccum >= 0.08) {
@@ -2703,6 +2714,9 @@ class GameEngine {
     ctx.beginPath();
     ctx.ellipse(0, 0, 72, 38, 0, 0, Math.PI * 2);
     ctx.stroke();
+
+    // Scale up car slightly for premium showroom view
+    ctx.scale(1.15, 1.15);
 
     // Draw active car
     drawCar(ctx, 0, 0, car.width, car.length, color, {
