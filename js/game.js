@@ -583,8 +583,10 @@ class GameEngine {
       const key = (e.key || '').toLowerCase();
       const keyCode = e.keyCode || e.which || 0;
 
-      // Skip race intro countdown with Space or Enter
-      if (this.isIntroCountdown && isDown && !e.repeat && (code === 'Space' || code === 'Enter')) {
+      // Skip race intro countdown with Space, Enter or Escape
+      const introOverlay = document.getElementById('race-intro-overlay');
+      const isIntroActive = this.isIntroCountdown || (introOverlay && !introOverlay.classList.contains('hidden') && introOverlay.style.display !== 'none');
+      if (isIntroActive && isDown && !e.repeat && (code === 'Space' || code === 'Enter' || code === 'Escape' || key === ' ' || key === 'space' || key === 'enter' || keyCode === 32 || keyCode === 13)) {
         e.preventDefault();
         this.skipIntroCountdown();
         return;
@@ -1164,12 +1166,27 @@ class GameEngine {
   startRaceIntroCountdown(stage) {
     this.clearIntroCountdown();
 
+    const overlay = document.getElementById('race-intro-overlay');
+    const stageTitle = document.getElementById('intro-stage-title');
+    const countVal = document.getElementById('intro-countdown-val') || document.getElementById('intro-countdown-text');
+    const l1 = document.getElementById('light-1');
+    const l2 = document.getElementById('light-2');
+    const l3 = document.getElementById('light-3');
+
+    if (!overlay) {
+      this.isIntroCountdown = false;
+      this.player.speed = 85;
+      return;
+    }
+
     // Check if query parameter has autostart=1 (skip countdown for instant automated tests)
     try {
       const params = new URLSearchParams(window.location.search);
       if (params.get('autostart') === '1') {
         this.isIntroCountdown = false;
         this.player.speed = 85;
+        overlay.classList.add('hidden');
+        overlay.style.display = 'none';
         return;
       }
     } catch (e) {}
@@ -1180,19 +1197,6 @@ class GameEngine {
     this.player.steerAngle = 0;
     this.clearHeldKeys();
 
-    const overlay = document.getElementById('race-intro-overlay');
-    const stageTitle = document.getElementById('intro-stage-title');
-    const countVal = document.getElementById('intro-countdown-val');
-    const l1 = document.getElementById('light-1');
-    const l2 = document.getElementById('light-2');
-    const l3 = document.getElementById('light-3');
-
-    if (!overlay || !countVal) {
-      this.isIntroCountdown = false;
-      this.player.speed = 85;
-      return;
-    }
-
     if (stageTitle) {
       stageTitle.textContent = this.isEndless
         ? 'حالت رکوردزنی بی‌پایان (Endless)'
@@ -1200,41 +1204,44 @@ class GameEngine {
     }
 
     const resetLights = () => {
-      [l1, l2, l3].forEach(l => {
-        if (l) l.className = 'light-bulb';
-      });
-      countVal.classList.remove('go-glow');
+      if (l1) l1.className = 'traffic-light light-red';
+      if (l2) l2.className = 'traffic-light light-yellow';
+      if (l3) l3.className = 'traffic-light light-green';
+      if (countVal) countVal.classList.remove('go-text', 'go-glow');
     };
 
     resetLights();
-    overlay.classList.remove('hidden');
+    overlay.classList.remove('hidden', 'fade-out');
+    overlay.style.display = 'flex';
 
-    // 0.0s: Step 3 (Red)
-    countVal.textContent = '3';
-    if (l1) l1.classList.add('active-red');
+    // 0.0s: Step 3 (Red light glows)
+    if (countVal) countVal.textContent = '3';
+    if (l1) l1.classList.add('active');
     if (window.soundSystem?.playCountdownBeep) window.soundSystem.playCountdownBeep(false);
 
-    // 0.75s: Step 2 (Yellow)
+    // 0.75s: Step 2 (Yellow light glows)
     this.introTimeouts.push(setTimeout(() => {
-      countVal.textContent = '2';
-      if (l2) l2.classList.add('active-yellow');
+      if (countVal) countVal.textContent = '2';
+      if (l2) l2.classList.add('active');
       if (window.soundSystem?.playCountdownBeep) window.soundSystem.playCountdownBeep(false);
       if (window.soundSystem?.playLaunchRev) window.soundSystem.playLaunchRev();
     }, 750));
 
-    // 1.5s: Step 1 (Yellow)
+    // 1.5s: Step 1 (Green/Yellow light glows)
     this.introTimeouts.push(setTimeout(() => {
-      countVal.textContent = '1';
-      if (l3) l3.classList.add('active-yellow');
+      if (countVal) countVal.textContent = '1';
+      if (l3) l3.classList.add('active');
       if (window.soundSystem?.playCountdownBeep) window.soundSystem.playCountdownBeep(false);
     }, 1500));
 
     // 2.25s: GO! (All Green + Launch Speed)
     this.introTimeouts.push(setTimeout(() => {
-      countVal.textContent = 'حرکت! (GO!)';
-      countVal.classList.add('go-glow');
+      if (countVal) {
+        countVal.textContent = 'حرکت! (GO!)';
+        countVal.classList.add('go-text', 'go-glow');
+      }
       [l1, l2, l3].forEach(l => {
-        if (l) l.className = 'light-bulb active-green';
+        if (l) l.className = 'traffic-light all-green';
       });
       if (window.soundSystem?.playCountdownBeep) window.soundSystem.playCountdownBeep(true);
       this.player.speed = 85;
@@ -1247,29 +1254,32 @@ class GameEngine {
 
     // 2.85s: Dismiss overlay cleanly
     this.introTimeouts.push(setTimeout(() => {
-      overlay.classList.add('hidden');
-      resetLights();
+      overlay.classList.add('fade-out');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.style.display = 'none';
+        resetLights();
+      }, 180);
     }, 2850));
   }
 
   skipIntroCountdown() {
-    if (!this.isIntroCountdown) return;
     this.clearIntroCountdown();
     this.isIntroCountdown = false;
     this.player.speed = 85;
 
     const overlay = document.getElementById('race-intro-overlay');
-    const countVal = document.getElementById('intro-countdown-val');
+    const countVal = document.getElementById('intro-countdown-val') || document.getElementById('intro-countdown-text');
     const l1 = document.getElementById('light-1');
     const l2 = document.getElementById('light-2');
     const l3 = document.getElementById('light-3');
 
     if (countVal) {
       countVal.textContent = 'حرکت! (GO!)';
-      countVal.classList.add('go-glow');
+      countVal.classList.add('go-text', 'go-glow');
     }
     [l1, l2, l3].forEach(l => {
-      if (l) l.className = 'light-bulb active-green';
+      if (l) l.className = 'traffic-light all-green';
     });
     if (window.soundSystem?.playCountdownBeep) window.soundSystem.playCountdownBeep(true);
     if (window.particleSystem?.addSmoke) {
@@ -1277,9 +1287,13 @@ class GameEngine {
       window.particleSystem.addSmoke(this.player.x + 14, this.player.y + 40, '#00f2ff');
     }
 
-    setTimeout(() => {
-      if (overlay) overlay.classList.add('hidden');
-    }, 200);
+    if (overlay) {
+      overlay.classList.add('fade-out');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.style.display = 'none';
+      }, 150);
+    }
   }
 
   clearIntroCountdown() {
@@ -2519,7 +2533,9 @@ class GameEngine {
       this.closeOutro();
     });
 
-    document.getElementById('race-intro-overlay')?.addEventListener('click', () => {
+    document.getElementById('race-intro-overlay')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       this.skipIntroCountdown();
     });
 

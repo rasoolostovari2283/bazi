@@ -100,7 +100,8 @@ html, body {
   transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
-.screen-overlay.hidden {
+.screen-overlay.hidden,
+.hidden {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -2267,10 +2268,12 @@ html, body {
   cursor: pointer;
 }
 
-.boot-splash-overlay.fade-out {
-  opacity: 0;
-  pointer-events: none;
-  visibility: hidden;
+.boot-splash-overlay.fade-out,
+.boot-splash-overlay.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  display: none !important;
 }
 
 .boot-splash-card {
@@ -2370,9 +2373,19 @@ html, body {
   cursor: pointer;
 }
 
-.race-intro-overlay.fade-out {
-  opacity: 0;
-  pointer-events: none;
+.race-intro-overlay.fade-out,
+.race-intro-overlay.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  display: none !important;
+}
+
+.traffic-light.all-green {
+  background: #00ff88 !important;
+  box-shadow: 0 0 30px #00ff88, 0 0 60px rgba(0, 255, 136, 0.7) !important;
+  border-color: #fff !important;
+  transform: scale(1.18) !important;
 }
 
 .intro-cluster {
@@ -2448,9 +2461,10 @@ html, body {
   justify-content: center;
 }
 
-.intro-countdown-val.go-text {
-  color: #00ff88;
-  text-shadow: 0 0 40px #00ff88, 0 0 80px rgba(0, 255, 136, 0.7);
+.intro-countdown-val.go-text,
+.intro-countdown-val.go-glow {
+  color: #00ff88 !important;
+  text-shadow: 0 0 40px #00ff88, 0 0 80px rgba(0, 255, 136, 0.7) !important;
   letter-spacing: 4px;
   transform: scale(1.1);
 }
@@ -2475,6 +2489,13 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.outro-screen-overlay.hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  display: none !important;
 }
 
 .cinematic-bar {
