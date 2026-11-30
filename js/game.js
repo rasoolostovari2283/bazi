@@ -167,6 +167,10 @@ class GameEngine {
       window.particleSystem.setLowSpec(this.lowSpecMode);
     }
 
+    this.isIntroCountdown = false;
+    this.introTimeouts = [];
+    this.initBootSplash();
+
     this.setGameState('menu');
 
     // Optional autostart query param for automated testing
@@ -213,7 +217,8 @@ class GameEngine {
       paused: 'paused',
       game_over: 'gameover',
       garage: 'garage',
-      stage_clear: 'stage_clear'
+      stage_clear: 'stage_clear',
+      outro: 'outro'
     };
     if (document.body) {
       document.body.dataset.state = stateMap[state] || state;
@@ -559,7 +564,7 @@ class GameEngine {
   }
 
   isAnyMenuModalOpen() {
-    const ids = ['controls-modal', 'settings-screen', 'missions-screen'];
+    const ids = ['controls-modal', 'settings-screen', 'missions-screen', 'game-outro-screen', 'serious-report-modal'];
     for (let i = 0; i < ids.length; i++) {
       const el = document.getElementById(ids[i]);
       if (el && !el.classList.contains('hidden')) return true;
@@ -578,6 +583,13 @@ class GameEngine {
       const key = (e.key || '').toLowerCase();
       const keyCode = e.keyCode || e.which || 0;
 
+      // Skip race intro countdown with Space or Enter
+      if (this.isIntroCountdown && isDown && !e.repeat && (code === 'Space' || code === 'Enter')) {
+        e.preventDefault();
+        this.skipIntroCountdown();
+        return;
+      }
+
       // Keyboard start from title screen (when no secondary modal is open)
       if (isDown && !e.repeat && this.gameState === 'menu' && !this.isAnyMenuModalOpen()) {
         if (code === 'Enter' || code === 'Space') {
@@ -587,12 +599,19 @@ class GameEngine {
         }
       }
 
-      // Close open modals with Escape
+      // Close open modals / outro with Escape
       if (isDown && !e.repeat && (code === 'Escape' || key === 'escape' || keyCode === 27)) {
+        if (this.gameState === 'outro') {
+          e.preventDefault();
+          this.closeOutro();
+          return;
+        }
         if (this.gameState === 'menu' && this.isAnyMenuModalOpen()) {
           document.getElementById('controls-modal')?.classList.add('hidden');
           document.getElementById('settings-screen')?.classList.add('hidden');
           document.getElementById('missions-screen')?.classList.add('hidden');
+          document.getElementById('game-outro-screen')?.classList.add('hidden');
+          document.getElementById('serious-report-modal')?.classList.add('hidden');
           e.preventDefault();
           return;
         }
@@ -939,6 +958,8 @@ class GameEngine {
     window.soundSystem.init();
     window.soundSystem.resume();
     window.soundSystem.startMusic();
+
+    this.startRaceIntroCountdown(stage);
   }
 
   stageComplete() {
@@ -963,10 +984,25 @@ class GameEngine {
       const title = document.getElementById('stage-clear-title');
       const rewardEl = document.getElementById('stage-reward-coins');
       const desc = document.getElementById('stage-clear-desc');
+      const nextBtn = document.getElementById('btn-next-stage');
+      const outroBtn = document.getElementById('btn-stage-outro');
+
       if (title) title.textContent = `🏆 ${stage.name} تکمیل شد!`;
       if (rewardEl) rewardEl.textContent = `+${reward} 💰`;
-      if (desc) {
-        desc.textContent = `مسافت ${(stage.targetDist / 1000).toFixed(1)} کیلومتر را با مهارت پشت سر گذاشتید! آماده مرحله بعد هستید؟`;
+
+      const isFinalStage = (this.currentStageIndex >= this.STAGES.length - 1) && !this.isEndless;
+      if (isFinalStage) {
+        if (nextBtn) nextBtn.classList.add('hidden');
+        if (outroBtn) outroBtn.classList.remove('hidden');
+        if (desc) {
+          desc.textContent = `تبریک قهرمان! شما تمام ۴ مرحله داستانی شبگرد را با پیروزی قاطع به پایان رساندید! برای مشاهده تیتراژ پایانی، دستاوردها و تیم توسعه کلیک کنید.`;
+        }
+      } else {
+        if (nextBtn) nextBtn.classList.remove('hidden');
+        if (outroBtn) outroBtn.classList.add('hidden');
+        if (desc) {
+          desc.textContent = `مسافت ${(stage.targetDist / 1000).toFixed(1)} کیلومتر را با مهارت پشت سر گذاشتید! آماده مرحله بعد هستید؟`;
+        }
       }
       modal.classList.remove('hidden');
     }
@@ -990,6 +1026,8 @@ class GameEngine {
   }
 
   gameOver() {
+    this.clearIntroCountdown();
+    this.isIntroCountdown = false;
     this.setGameState('game_over');
     this.screenShake = 22;
     this.damageFlash = 0.85;
@@ -1096,6 +1134,221 @@ class GameEngine {
     modal.classList.remove('hidden');
   }
 
+  initBootSplash() {
+    const splash = document.getElementById('boot-splash-intro');
+    if (!splash) return;
+    let dismissed = false;
+    const dismiss = () => {
+      if (dismissed) return;
+      dismissed = true;
+      splash.classList.add('fade-out');
+      setTimeout(() => splash.classList.add('hidden'), 550);
+      if (window.soundSystem?.playBootSweep) {
+        window.soundSystem.playBootSweep();
+      }
+    };
+
+    splash.addEventListener('click', dismiss);
+    const onKey = (e) => {
+      if (e.code === 'Enter' || e.code === 'Space' || e.code === 'Escape') {
+        dismiss();
+        window.removeEventListener('keydown', onKey);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+
+    // Auto-fade into menu after 2.2 seconds if untouched
+    setTimeout(dismiss, 2200);
+  }
+
+  startRaceIntroCountdown(stage) {
+    this.clearIntroCountdown();
+
+    // Check if query parameter has autostart=1 (skip countdown for instant automated tests)
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('autostart') === '1') {
+        this.isIntroCountdown = false;
+        this.player.speed = 85;
+        return;
+      }
+    } catch (e) {}
+
+    this.isIntroCountdown = true;
+    this.player.speed = 0;
+    this.player.vx = 0;
+    this.player.steerAngle = 0;
+    this.clearHeldKeys();
+
+    const overlay = document.getElementById('race-intro-overlay');
+    const stageTitle = document.getElementById('intro-stage-title');
+    const countVal = document.getElementById('intro-countdown-val');
+    const l1 = document.getElementById('light-1');
+    const l2 = document.getElementById('light-2');
+    const l3 = document.getElementById('light-3');
+
+    if (!overlay || !countVal) {
+      this.isIntroCountdown = false;
+      this.player.speed = 85;
+      return;
+    }
+
+    if (stageTitle) {
+      stageTitle.textContent = this.isEndless
+        ? 'حالت رکوردزنی بی‌پایان (Endless)'
+        : (stage ? stage.name : 'مسابقه بزرگ نئونی');
+    }
+
+    const resetLights = () => {
+      [l1, l2, l3].forEach(l => {
+        if (l) l.className = 'light-bulb';
+      });
+      countVal.classList.remove('go-glow');
+    };
+
+    resetLights();
+    overlay.classList.remove('hidden');
+
+    // 0.0s: Step 3 (Red)
+    countVal.textContent = '3';
+    if (l1) l1.classList.add('active-red');
+    if (window.soundSystem?.playCountdownBeep) window.soundSystem.playCountdownBeep(false);
+
+    // 0.75s: Step 2 (Yellow)
+    this.introTimeouts.push(setTimeout(() => {
+      countVal.textContent = '2';
+      if (l2) l2.classList.add('active-yellow');
+      if (window.soundSystem?.playCountdownBeep) window.soundSystem.playCountdownBeep(false);
+      if (window.soundSystem?.playLaunchRev) window.soundSystem.playLaunchRev();
+    }, 750));
+
+    // 1.5s: Step 1 (Yellow)
+    this.introTimeouts.push(setTimeout(() => {
+      countVal.textContent = '1';
+      if (l3) l3.classList.add('active-yellow');
+      if (window.soundSystem?.playCountdownBeep) window.soundSystem.playCountdownBeep(false);
+    }, 1500));
+
+    // 2.25s: GO! (All Green + Launch Speed)
+    this.introTimeouts.push(setTimeout(() => {
+      countVal.textContent = 'حرکت! (GO!)';
+      countVal.classList.add('go-glow');
+      [l1, l2, l3].forEach(l => {
+        if (l) l.className = 'light-bulb active-green';
+      });
+      if (window.soundSystem?.playCountdownBeep) window.soundSystem.playCountdownBeep(true);
+      this.player.speed = 85;
+      this.isIntroCountdown = false;
+      if (window.particleSystem?.addSmoke) {
+        window.particleSystem.addSmoke(this.player.x - 14, this.player.y + 40, '#00f2ff');
+        window.particleSystem.addSmoke(this.player.x + 14, this.player.y + 40, '#00f2ff');
+      }
+    }, 2250));
+
+    // 2.85s: Dismiss overlay cleanly
+    this.introTimeouts.push(setTimeout(() => {
+      overlay.classList.add('hidden');
+      resetLights();
+    }, 2850));
+  }
+
+  skipIntroCountdown() {
+    if (!this.isIntroCountdown) return;
+    this.clearIntroCountdown();
+    this.isIntroCountdown = false;
+    this.player.speed = 85;
+
+    const overlay = document.getElementById('race-intro-overlay');
+    const countVal = document.getElementById('intro-countdown-val');
+    const l1 = document.getElementById('light-1');
+    const l2 = document.getElementById('light-2');
+    const l3 = document.getElementById('light-3');
+
+    if (countVal) {
+      countVal.textContent = 'حرکت! (GO!)';
+      countVal.classList.add('go-glow');
+    }
+    [l1, l2, l3].forEach(l => {
+      if (l) l.className = 'light-bulb active-green';
+    });
+    if (window.soundSystem?.playCountdownBeep) window.soundSystem.playCountdownBeep(true);
+    if (window.particleSystem?.addSmoke) {
+      window.particleSystem.addSmoke(this.player.x - 14, this.player.y + 40, '#00f2ff');
+      window.particleSystem.addSmoke(this.player.x + 14, this.player.y + 40, '#00f2ff');
+    }
+
+    setTimeout(() => {
+      if (overlay) overlay.classList.add('hidden');
+    }, 200);
+  }
+
+  clearIntroCountdown() {
+    if (this.introTimeouts && this.introTimeouts.length > 0) {
+      this.introTimeouts.forEach(t => clearTimeout(t));
+      this.introTimeouts = [];
+    }
+  }
+
+  openOutro() {
+    this.clearIntroCountdown();
+    this.isIntroCountdown = false;
+    this.setGameState('outro');
+    this.clearHeldKeys();
+
+    const screensToHide = [
+      'start-screen',
+      'game-over-screen',
+      'garage-screen',
+      'settings-screen',
+      'missions-screen',
+      'controls-modal',
+      'pause-modal',
+      'stage-clear-modal',
+      'serious-report-modal',
+      'hud'
+    ];
+    screensToHide.forEach(id => {
+      document.getElementById(id)?.classList.add('hidden');
+    });
+
+    const outroScreen = document.getElementById('game-outro-screen');
+    if (outroScreen) {
+      outroScreen.classList.remove('hidden');
+      const scrollEl = outroScreen.querySelector('.outro-content-scroll');
+      if (scrollEl) scrollEl.scrollTop = 0;
+    }
+
+    // Set tranquil sunset weather for final epilogue cruise
+    this.weather = 'sunset';
+    if (window.particleSystem?.setWeather) {
+      window.particleSystem.setWeather('sunset');
+    }
+
+    if (window.soundSystem) {
+      window.soundSystem.stopEngine();
+      window.soundSystem.setNitro(false);
+      window.soundSystem.stopMusic();
+      if (window.soundSystem.playOutroChord) {
+        window.soundSystem.playOutroChord();
+      }
+    }
+  }
+
+  closeOutro() {
+    document.getElementById('game-outro-screen')?.classList.add('hidden');
+    document.getElementById('start-screen')?.classList.remove('hidden');
+    this.setGameState('menu');
+    this.weather = this.userSelectedWeather || 'night';
+    if (window.particleSystem?.setWeather) {
+      window.particleSystem.setWeather(this.weather);
+    }
+    if (window.soundSystem) {
+      window.soundSystem.stopEngine();
+      window.soundSystem.startMusic();
+    }
+    this.updateMenuStats();
+  }
+
   update(rawDelta) {
     const dt = window.SimUtils ? window.SimUtils.clampDelta(rawDelta, 0.05) : Math.min(0.05, rawDelta);
 
@@ -1106,9 +1359,10 @@ class GameEngine {
 
     if (this.gameState !== 'playing') {
       // Gently scroll menu road at consistent framerate-independent speed
-      if (this.gameState === 'menu') {
-        this.roadOffset = (this.roadOffset + 220 * dt) % 80;
-        this.bgOffset = (this.bgOffset + 22 * dt) % this.viewW;
+      if (this.gameState === 'menu' || this.gameState === 'outro') {
+        this.roadOffset = (this.roadOffset + (this.gameState === 'outro' ? 300 : 220) * dt) % 80;
+        this.bgOffset = (this.bgOffset + (this.gameState === 'outro' ? 32 : 22) * dt) % this.viewW;
+        window.particleSystem.update(0, 0, this.viewW, this.viewH, (y) => this.getRoadX(y), dt);
       } else if (this.gameState === 'garage') {
         this.garagePreviewAccum += dt;
         if (this.garagePreviewAccum >= 0.08) {
@@ -1118,6 +1372,20 @@ class GameEngine {
       } else if (this.gameState === 'game_over') {
         window.particleSystem.update(0, 0, this.viewW, this.viewH, (y) => this.getRoadX(y), dt);
       }
+      return;
+    }
+
+    // Race intro countdown idling
+    if (this.isIntroCountdown) {
+      this.player.speed = 0;
+      this.player.steerAngle = 0;
+      this.player.vx = 0;
+      if (Math.random() < 0.28) {
+        window.particleSystem.addSmoke(this.player.x - 12, this.player.y + 40, '#666666');
+        window.particleSystem.addSmoke(this.player.x + 12, this.player.y + 40, '#666666');
+      }
+      window.particleSystem.update(0, 0, this.viewW, this.viewH, (y) => this.getRoadX(y), dt);
+      this.updateHUD();
       return;
     }
 
@@ -1719,7 +1987,7 @@ class GameEngine {
     this.traffic.render(ctx, this.lowSpecMode);
 
     // 6. Player Car
-    if ((this.gameState === 'playing' || this.gameState === 'menu') && this.cameraMode !== 'cam-3d-in') {
+    if ((this.gameState === 'playing' || this.gameState === 'menu' || this.gameState === 'outro') && this.cameraMode !== 'cam-3d-in') {
       const car = this.player.carData || window.carManager.getCurrentCar();
       const color = window.carManager.getCarColor(car.id);
       const underglow = window.carManager.getCarUnderglow(car.id);
@@ -2165,6 +2433,10 @@ class GameEngine {
       document.getElementById('settings-screen')?.classList.add('hidden');
     });
 
+    document.getElementById('btn-outro-view')?.addEventListener('click', () => {
+      this.openOutro();
+    });
+
     document.getElementById('btn-restart')?.addEventListener('click', () => {
       this.startGame(this.gameMode, 0, false);
     });
@@ -2228,9 +2500,27 @@ class GameEngine {
       }
     });
 
+    document.getElementById('btn-stage-outro')?.addEventListener('click', () => {
+      document.getElementById('stage-clear-modal')?.classList.add('hidden');
+      this.openOutro();
+    });
+
     document.getElementById('btn-endless-stage')?.addEventListener('click', () => {
       document.getElementById('stage-clear-modal')?.classList.add('hidden');
       this.startGame(this.gameMode, this.currentStageIndex, true);
+    });
+
+    document.getElementById('btn-outro-restart')?.addEventListener('click', () => {
+      this.closeOutro();
+      this.startGame(this.gameMode, 0, false);
+    });
+
+    document.getElementById('btn-outro-home')?.addEventListener('click', () => {
+      this.closeOutro();
+    });
+
+    document.getElementById('race-intro-overlay')?.addEventListener('click', () => {
+      this.skipIntroCountdown();
     });
 
     document.getElementById('garage-prev')?.addEventListener('click', () => {

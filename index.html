@@ -13,6 +13,35 @@
 <body data-state="title">
 
   <div id="app-container">
+    <!-- Boot Startup Intro Splash -->
+    <div id="boot-splash-intro" class="boot-splash-overlay">
+      <div class="boot-splash-card">
+        <div class="boot-glitch-badge">⚡ CYBER ARCADE ENGINE</div>
+        <h1 class="boot-glitch-title" data-text="SHABGARD">SHABGARD</h1>
+        <div class="boot-sub">NEON HIGHWAY · گشت شبانه</div>
+        <div class="boot-divider"></div>
+        <div class="boot-team-chips">
+          <span>رسول استواری</span> • <span>احسان کاظمی</span> • <span>مریم ناظم‌سادات</span> • <span>هانیه کاویانی</span>
+        </div>
+        <div class="boot-course">پروژه پایان‌ترم درس مبانی بازی‌سازی رایانه‌ای</div>
+        <div class="boot-skip-hint">کلیک یا [ENTER] برای ورود سریع</div>
+      </div>
+    </div>
+
+    <!-- Race Launch Countdown Intro Overlay -->
+    <div id="race-intro-overlay" class="race-intro-overlay hidden">
+      <div class="intro-cluster">
+        <div id="intro-stage-title" class="intro-stage-pill">مرحله ۱: اتوبان نئو-توکیو</div>
+        <div class="traffic-lights-box">
+          <div class="traffic-light light-red" id="light-1"></div>
+          <div class="traffic-light light-yellow" id="light-2"></div>
+          <div class="traffic-light light-green" id="light-3"></div>
+        </div>
+        <div id="intro-countdown-text" class="intro-countdown-val">3</div>
+        <div class="intro-skip-hint">[SPACE] یا کلیک برای شروع سریع (Skip)</div>
+      </div>
+    </div>
+
     <!-- Main 60FPS Game Canvas with 3D wrapper -->
     <div id="canvas-3d-wrapper" class="cam-3d-out">
       <canvas id="game-canvas" tabindex="0"></canvas>
@@ -293,6 +322,10 @@
 
         <button id="btn-settings" class="btn-secondary">
           <span>تنظیمات سیستم</span>
+        </button>
+
+        <button id="btn-outro-view" class="btn-secondary" style="border-color:rgba(255,0,119,0.55); color:#ff0077; font-weight:700;">
+          <span>🎬 تیتراژ پایانی و معرفی سازندگان (Outro)</span>
         </button>
 
         <a href="gdd.html" id="btn-open-gdd" class="btn-secondary" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">
@@ -610,6 +643,9 @@
           <span id="stage-reward-coins" style="font-family:var(--font-arcade); color:var(--yellow-neon); font-size:1.4rem; font-weight:800;">+500 💰</span>
         </div>
         <button id="btn-next-stage" class="btn-primary" style="margin-bottom:10px;">ورود به مرحله بعد ▶</button>
+        <button id="btn-stage-outro" class="btn-primary hidden" style="margin-bottom:10px; background:linear-gradient(135deg, #ff0077, #7928ca); border-color:#ff0077; box-shadow:0 0 20px rgba(255,0,119,0.4);">
+          <span>🎬 تماشای تیتراژ پایانی و پیروزی بزرگ (Outro)</span>
+        </button>
         <button id="btn-endless-stage" class="btn-secondary">ادامه بی‌پایان در این مرحله ♾️</button>
       </div>
     </div>
@@ -666,6 +702,82 @@
         <button id="btn-close-controls" class="btn-primary" style="margin-top:15px;">
           <span>متوجه شدم - بازگشت به منو</span>
         </button>
+      </div>
+    </div>
+
+    <!-- Screen 9: Cinematic Outro & Hollywood Credits Roll Screen -->
+    <div id="game-outro-screen" class="screen-overlay hidden outro-screen-overlay">
+      <div class="cinematic-bar bar-top">
+        <div class="cinematic-bar-inner">
+          <span class="bar-tag">SHABGARD 2077</span>
+          <span class="bar-tag">MISSION ACCOMPLISHED</span>
+        </div>
+      </div>
+      <div class="cinematic-bar bar-bottom">
+        <div class="cinematic-bar-inner">
+          <span class="bar-tag">COMPUTER ENGINEERING DEPARTMENT</span>
+          <span class="bar-tag">100 FPS HYPER RASTERIZER</span>
+        </div>
+      </div>
+
+      <div class="outro-content-scroll">
+        <div class="outro-logo-glitch" data-text="SHABGARD">SHABGARD</div>
+        <div class="outro-subtitle">NEON HIGHWAY · گشت شبانه</div>
+
+        <div class="outro-epilogue-card">
+          <div class="epilogue-title">🏆 پایان مأموریت: اتوبان در امن و امان</div>
+          <p class="epilogue-text">
+            با مهارت استثنایی و واکنش‌های میلی‌ثانیه‌ای شما، تمامی پیچ‌وخم‌های اتوبان نئو-توکیو فتح شد و مأموریت خطیر گشت شبانه با پیروزی کامل به پایان رسید.
+          </p>
+        </div>
+
+        <div class="credits-section-title">👥 تیم توسعه و سازندگان (پروژه مبانی بازی‌سازی):</div>
+
+        <div class="credits-roll-grid">
+          <div class="credit-card">
+            <div class="credit-name">رسول استواری</div>
+            <div class="credit-role">مدیر فنی، معمار هسته موتور و سیستم بازی جدی</div>
+            <div class="credit-desc">GameEngine · SeriousDrivingManager · Bullet-Time & EMP · 100 FPS Engine</div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-name">احسان کاظمی</div>
+            <div class="credit-role">مهندس فیزیک حرکتی، کنترل‌ها و استقرار دسکتاپ</div>
+            <div class="credit-desc">Physics Engine · 2-Second Rule · Controls · Electron Desktop & C# Launcher</div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-name">مریم ناظم‌سادات</div>
+            <div class="credit-role">توسعه‌دهنده گرافیک رویه‌ای، ذرات و رابط کاربری</div>
+            <div class="credit-desc">Cyber UI & Telemetry Hub · Particle FX · Sprite Cropping · Diagnostic Sheet</div>
+          </div>
+          <div class="credit-card">
+            <div class="credit-name">هانیه کاویانی</div>
+            <div class="credit-role">مهندس هوش مصنوعی ترافیک، سنتز صوت و گیمیفیکیشن</div>
+            <div class="credit-desc">Anti-Overlap Traffic AI · Flanking Police · Web Audio Synthesizer · Garage & Missions</div>
+          </div>
+        </div>
+
+        <div class="credit-academic-box">
+          <div class="acad-title">دانشگاه — دانشکده مهندسی کامپیوتر و فناوری اطلاعات</div>
+          <div class="acad-sub">پروژه پایان‌ترم درس مبانی بازی‌سازی رایانه‌ای</div>
+          <div class="acad-mentor">تقدیم به استاد محترم و گرامی درس مبانی بازی‌سازی</div>
+        </div>
+
+        <div class="outro-tech-badges">
+          <span class="tech-badge">HTML5 Canvas2D</span>
+          <span class="tech-badge">Web Audio API Synth</span>
+          <span class="tech-badge">Zero Frameworks</span>
+          <span class="tech-badge">100 FPS Lock</span>
+          <span class="tech-badge">Electron Desktop</span>
+        </div>
+
+        <div class="outro-actions">
+          <button id="btn-outro-restart" class="btn-primary" style="min-width:180px;">
+            <span>🔁 بازی مجدد</span>
+          </button>
+          <button id="btn-outro-home" class="btn-secondary" style="min-width:180px;">
+            <span>🏠 بازگشت به منوی اصلی</span>
+          </button>
+        </div>
       </div>
     </div>
 

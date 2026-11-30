@@ -311,6 +311,98 @@ class SoundSystem {
     });
   }
 
+  playCountdownBeep(isGo) {
+    if (!this.ctx || !this.enabled) return;
+    const t = this.ctx.currentTime;
+    if (!isGo) {
+      // Crisp racing warning beep (3, 2, 1)
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(540, t);
+      gain.gain.setValueAtTime(0.32, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      osc.connect(gain);
+      gain.connect(this.sfxGain);
+      osc.start(t);
+      osc.stop(t + 0.2);
+    } else {
+      // High-tech GO chord! (Dual bright triangle oscillators + low punch)
+      [880, 1108.73, 1318.51].forEach((freq) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.36, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(t);
+        osc.stop(t + 0.48);
+      });
+    }
+  }
+
+  playLaunchRev() {
+    if (!this.ctx || !this.enabled) return;
+    const t = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(80, t);
+    osc.frequency.exponentialRampToValueAtTime(240, t + 0.35);
+    osc.frequency.exponentialRampToValueAtTime(110, t + 0.7);
+    gain.gain.setValueAtTime(0.05, t);
+    gain.gain.linearRampToValueAtTime(0.25, t + 0.3);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(600, t);
+    filter.frequency.linearRampToValueAtTime(1600, t + 0.35);
+    filter.frequency.linearRampToValueAtTime(500, t + 0.75);
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.sfxGain);
+    osc.start(t);
+    osc.stop(t + 0.76);
+  }
+
+  playBootSweep() {
+    if (!this.ctx || !this.enabled) return;
+    const t = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(130, t);
+    osc.frequency.exponentialRampToValueAtTime(880, t + 0.4);
+    gain.gain.setValueAtTime(0.01, t);
+    gain.gain.linearRampToValueAtTime(0.22, t + 0.15);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+    osc.connect(gain);
+    gain.connect(this.sfxGain);
+    osc.start(t);
+    osc.stop(t + 0.62);
+  }
+
+  playOutroChord() {
+    if (!this.ctx || !this.enabled) return;
+    const t = this.ctx.currentTime;
+    // Warm atmospheric D-minor chord progression (D3, F3, A3, D4)
+    [146.83, 174.61, 220.00, 293.66].forEach((freq, idx) => {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t + idx * 0.08);
+      gain.gain.setValueAtTime(0.01, t + idx * 0.08);
+      gain.gain.linearRampToValueAtTime(0.2, t + idx * 0.08 + 0.4);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.08 + 2.5);
+      osc.connect(gain);
+      gain.connect(this.sfxGain);
+      osc.start(t + idx * 0.08);
+      osc.stop(t + idx * 0.08 + 2.6);
+    });
+  }
+
   startPoliceSiren() {
     if (!this.ctx || !this.enabled || this.policeSirenActive) return;
     this.policeSirenActive = true;
