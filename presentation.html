@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متن و راهنمای ارائه ۲۰ دقیقه‌ای — SHABGARD: Neon Highway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-paper: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-cue: #f8fafc;
+      --bg-qa: #fcfcfd;
+      --ink-primary: #0f172a;
+      --ink-body: #1e293b;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+      --border-hairline: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent-blue: #0369a1;
+      --accent-blue-soft: #f0f9ff;
+      --accent-amber: #92400e;
+      --accent-amber-soft: #fffbeb;
+      --font-fa: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    body {
+      font-family: var(--font-fa);
+      line-height: 2.05;
+      color: var(--ink-body);
+      background: var(--bg-canvas);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Strict 3-Zone Editorial Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand-mark {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--ink-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .topbar-nav a {
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .topbar-nav a:hover {
+      color: var(--ink-primary);
+      border-bottom-color: var(--accent-blue);
+    }
+
+    .btn-print {
+      font-family: var(--font-fa);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--ink-primary);
+      border: 1px solid var(--ink-primary);
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.16s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    /* Main Asymmetric Editorial Layout */
+    .doc-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+      display: grid;
+      grid-template-columns: 268px minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Sticky Right Rail: TOC + Practice Timer */
+    .toc-rail {
+      position: sticky;
+      top: 88px;
+      max-height: calc(100vh - 112px);
+      overflow-y: auto;
+      padding-left: 16px;
+      border-left: 1px solid var(--border-hairline);
+    }
+
+    .rail-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .rail-links a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .rail-links a:hover {
+      text-decoration: underline;
+    }
+
+    .timer-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .timer-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      direction: ltr;
+      text-align: center;
+      padding: 4px 0 10px;
+    }
+
+    .timer-readout span {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .timer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .timer-btn {
+      font-family: var(--font-fa);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .timer-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .timer-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .toc-heading {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-list a {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+    }
+
+    .toc-list a.active {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .toc-time {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      direction: ltr;
+    }
+
+    /* Main Paper Column */
+    .script-paper {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 52px 58px 56px;
+    }
+
+    .cover,
+    .part {
+      scroll-margin-top: 84px;
+    }
+
+    /* Cover Header */
+    .cover {
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 40px;
+    }
+
+    .kicker {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      margin-bottom: 12px;
+    }
+
+    .cover-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--ink-primary);
+      text-wrap: balance;
+      margin-bottom: 14px;
+    }
+
+    .cover-lead {
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
+      line-height: 1.95;
+      margin-bottom: 28px;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding: 18px 0;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 28px;
+    }
+
+    .meta-cell dt {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-cell dd {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* How to Use This Guide Note */
+    .prep-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 32px;
+    }
+
+    .prep-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .prep-list {
+      padding-right: 20px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.95;
+    }
+
+    .prep-list li {
+      margin-bottom: 4px;
+    }
+
+    /* Master 20-Minute Schedule Table */
+    .section-subtitle {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    thead {
+      background: var(--bg-subtle);
+    }
+
+    th {
+      text-align: right;
+      font-weight: 700;
+      color: var(--ink-primary);
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      color: var(--ink-body);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+      font-size: 0.82rem;
+    }
+
+    /* Presentation Parts */
+    .part {
+      padding-top: 38px;
+      margin-top: 38px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .part-first {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: none;
+    }
+
+    .part-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .part-index {
+      font-weight: 700;
+      color: var(--accent-blue);
+    }
+
+    .part-timing {
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .part h2 {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.45;
+      text-wrap: balance;
+      margin-bottom: 20px;
+    }
+
+    /* Spoken Speech Prose */
+    .speech-block {
+      margin-bottom: 22px;
+    }
+
+    .speech-block p {
+      font-size: 1.01rem;
+      line-height: 2.15;
+      color: var(--ink-body);
+      margin-bottom: 16px;
+    }
+
+    .speech-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .speech-block strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.83em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--ink-primary);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 1px 6px;
+      color: var(--ink-primary);
+      direction: ltr;
+      display: inline-block;
+      margin: 0 2px;
+    }
+
+    /* Editorial Cue Box (What to show on screen / Live Demo Step) */
+    .cue-box {
+      background: var(--accent-blue-soft);
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin: 22px 0;
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: var(--ink-body);
+    }
+
+    .cue-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
+
+    /* Quick Memory Checklist per Section */
+    .memory-strip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-top: 20px;
+    }
+
+    .memory-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .memory-list {
+      padding-right: 18px;
+      font-size: 0.87rem;
+      color: var(--ink-secondary);
+      line-height: 1.85;
+    }
+
+    /* Reference Screenshot Plate */
+    .shot-plate {
+      margin: 22px 0;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #0b1020;
+    }
+
+    .shot-plate img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .shot-caption {
+      background: var(--bg-paper);
+      border-top: 1px solid var(--border-hairline);
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .shot-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0;
+    }
+
+    .shot-grid-2 .shot-plate {
+      margin: 0;
+    }
+
+    /* Transition Cue Between Sections */
+    .transition-line {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .transition-line strong {
+      color: var(--ink-secondary);
+    }
+
+    /* Professor Q&A Cards */
+    .qa-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .qa-item {
+      background: var(--bg-qa);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+    }
+
+    .qa-q {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .qa-a {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.95;
+    }
+
+    /* Clean Centered Footer */
+    .doc-footer {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .doc-shell {
+        grid-template-columns: 1fr;
+      }
+      .toc-rail {
+        position: static;
+        max-height: none;
+        border-left: none;
+        border-bottom: 1px solid var(--border-hairline);
+        padding-left: 0;
+        padding-bottom: 20px;
+      }
+      .topbar-nav {
+        display: none;
+      }
+      .script-paper {
+        padding: 32px 24px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .meta-strip,
+      .shot-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print / A4 PDF Rules */
+    @page {
+      size: A4 portrait;
+      margin: 15mm 14mm 16mm 14mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        font-size: 10.5pt;
+      }
+      .topbar,
+      .toc-rail {
+        display: none !important;
+      }
+      .doc-shell {
+        display: block;
+        padding: 0;
+        max-width: none;
+      }
+      .script-paper {
+        border: none;
+        border-radius: 0;
+        padding: 0;
+      }
+      .cover {
+        page-break-after: always;
+        break-after: page;
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+      .part {
+        padding-top: 22px;
+        margin-top: 24px;
+      }
+      .cue-box,
+      .memory-strip,
+      .shot-plate,
+      .shot-grid-2,
+      .qa-item,
+      .table-wrap,
+      .prep-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Strict 3-Zone Editorial Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#cover" class="brand-mark">متن ارائه ۲۰ دقیقه‌ای شبگرد</a>
+      <nav class="topbar-nav" aria-label="بخش‌های اصلی ارائه">
+        <a href="#schedule">زمان‌بندی</a>
+        <a href="#part-2">گیم‌پلی</a>
+        <a href="#part-4">فیزیک و AI</a>
+        <a href="#part-8">صدا و فنی</a>
+        <a href="#qa-appendix">سؤالات استاد</a>
+      </nav>
+      <button type="button" class="btn-print" onclick="window.print()">چاپ / ذخیره PDF</button>
+    </div>
+  </header>
+
+  <div class="doc-shell">
+
+    <!-- Right Sidebar: Links, Rehearsal Timer & Chapter Navigation -->
+    <aside class="toc-rail" aria-label="فهرست و زمان‌سنج تمرین">
+      <div class="rail-links">
+        <a href="/">بازگشت به بازی</a>
+        <span aria-hidden="true">·</span>
+        <a href="gdd.html">مشاهده سند GDD</a>
+      </div>
+
+      <div class="timer-box">
+        <div class="timer-label">زمان‌سنج تمرین ارائه</div>
+        <div id="timer-display" class="timer-readout">00:00 <span>/ 20:00</span></div>
+        <div class="timer-actions">
+          <button type="button" id="btn-timer-toggle" class="timer-btn">شروع تمرین</button>
+          <button type="button" id="btn-timer-reset" class="timer-btn">ریست</button>
+        </div>
+      </div>
+
+      <div class="toc-heading">نقشه ۲۰ دقیقه‌ای ارائه</div>
+      <ul class="toc-list">
+        <li><a href="#cover"><span>شروع و نقشه راه</span><span class="toc-time">00:00</span></a></li>
+        <li><a href="#part-1"><span>۱. مقدمه و معرفی پروژه</span><span class="toc-time">00–02</span></a></li>
+        <li><a href="#part-2"><span>۲. گیم‌پلی، حالت‌ها و مراحل</span><span class="toc-time">02–04</span></a></li>
+        <li><a href="#part-3"><span>۳. مکانیک‌های سایبری و دمو</span><span class="toc-time">04–07</span></a></li>
+        <li><a href="#part-4"><span>۴. فیزیک، کنترل و حس ضربه</span><span class="toc-time">07–09</span></a></li>
+        <li><a href="#part-5"><span>۵. هوش مصنوعی ترافیک و پلیس</span><span class="toc-time">09–11</span></a></li>
+        <li><a href="#part-6"><span>۶. ناوگان، گاراژ و مأموریت‌ها</span><span class="toc-time">11–13</span></a></li>
+        <li><a href="#part-7"><span>۷. گرافیک، آب‌وهوا و HUD</span><span class="toc-time">13–15</span></a></li>
+        <li><a href="#part-8"><span>۸. موتور صوتی رویه‌ای</span><span class="toc-time">15–17</span></a></li>
+        <li><a href="#part-9"><span>۹. معماری و بهینه‌سازی ۶۰FPS</span><span class="toc-time">17–19</span></a></li>
+        <li><a href="#part-10"><span>۱۰. تیم، آینده و جمع‌بندی</span><span class="toc-time">19–20</span></a></li>
+        <li><a href="#qa-appendix"><span>پیوست: سؤالات احتمالی استاد</span><span class="toc-time">Q&amp;A</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Printable Presentation Script -->
+    <main class="script-paper">
+
+      <!-- COVER & MASTER SCHEDULE -->
+      <section id="cover" class="cover">
+        <div class="kicker">راهنمای کامل ارائه کلاسی · پروژه درس مبانی بازی‌سازی</div>
+        <h1 class="cover-title">متن روان و زمان‌بندی‌شده ارائه ۲۰ دقیقه‌ای بازی «شبگرد: بزرگراه نئونی»</h1>
+        <p class="cover-lead">
+          این جزوه دقیقاً برای خواندن و تمرین پیش از ارائه کلاسی تنظیم شده است. متن هر بخش با لحنی روان، طبیعی و محترمانه نوشته شده تا بدون حفظ کردن جملات خشک، بتوانید به‌راحتی تمام بخش‌های بازی را در ۲۰ دقیقه به‌صورت منظم، مسلط و همراه با نمایش زنده ارائه دهید.
+        </p>
+
+        <dl class="meta-strip">
+          <div class="meta-cell">
+            <dt>عنوان پروژه</dt>
+            <dd>SHABGARD: Neon Highway</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>مدت کل ارائه</dt>
+            <dd>۲۰ دقیقه دقیق</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>تعداد بخش‌ها</dt>
+            <dd>۱۰ بخش + ۸ پرسش استاد</dd>
+          </div>
+          <div class="meta-cell">
+            <dt>سرعت گفتار مناسب</dt>
+            <dd>آرام و شمرده + ۳ دمو زنده</dd>
+          </div>
+        </dl>
+
+        <div class="prep-box">
+          <div class="prep-title">چطور در ۱۵ دقیقه تمرین، کاملاً مسلط شوید؟</div>
+          <ol class="prep-list">
+            <li><strong>نیازی به حفظ کردن کلمه‌به‌کلمه نیست:</strong> یک بار متن کامل هر بخش را با صدای بلند بخوانید و بعد فقط به <strong>کلمات پررنگ</strong> و کادر <strong>«مرور سریع»</strong> پایین هر بخش نگاه کنید.</li>
+            <li><strong>سه لحظه نمایش زنده (Live Demo) آماده بگذارید:</strong> بازی را از قبل روی مرورگر باز کنید تا در بخش‌های ۳، ۶ و ۷ مستقیماً روی پروژکتور نشان بدهید؛ این کار ارائه را فوق‌العاده جذاب و حرفه‌ای می‌کند.</li>
+            <li><strong>اگر وقت کم آمد:</strong> می‌توانید بخش ۸ (صوت) یا بخشی از جزئیات آمار ماشین‌ها را خلاصه‌تر بگویید، اما بخش ۳ (مکانیک‌های سایبری) و بخش ۹ (بهینه‌سازی ۶۰ فریم) را حتماً کامل بگویید چون بیشترین امتیاز فنی را می‌آورند.</li>
+          </ol>
+        </div>
+
+        <div id="schedule" class="section-subtitle">جدول زمان‌بندی ۲۰ دقیقه‌ای ارائه</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>بخش</th>
+                <th>موضوع ارائه</th>
+                <th>بازه زمانی</th>
+                <th>مدت</th>
+                <th>اقدام روی صفحه / پروژکتور</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>۱</strong></td>
+                <td>سلام، معرفی تیم و ایده کلی بازی</td>
+                <td><span class="mono">00:00 – 02:00</span></td>
+                <td>۲ دقیقه</td>
+                <td>نمایش صفحه منوی اصلی بازی</td>
+              </tr>
+              <tr>
+                <td><strong>۲</strong></td>
+                <td>حلقه گیم‌پلی، ۳ حالت مسابقه و ۴ مرحله</td>
+                <td><span class="mono">02:00 – 04:00</span></td>
+                <td>۲ دقیقه</td>
+                <td>اشاره به دکمه‌های حالت مسابقه و آب‌وهوا در منو</td>
+              </tr>
+              <tr>
+                <td><strong>۳</strong></td>
+                <td>مکانیک‌های سایبری: اسلوموشن، هک EMP و نیترو</td>
+                <td><span class="mono">04:00 – 07:00</span></td>
+                <td>۳ دقیقه</td>
+                <td><strong>دموی زنده ۱:</strong> اجرای بازی در شب، زدن SHIFT و E</td>
+              </tr>
+              <tr>
+                <td><strong>۴</strong></td>
+                <td>فیزیک خودرو، دریفت، کنترل‌ها و حس ضربه</td>
+                <td><span class="mono">07:00 – 09:00</span></td>
+                <td>۲ دقیقه</td>
+                <td>اشاره به کنترلر کیبورد فارسی و لرزش/Hitstop</td>
+              </tr>
+              <tr>
+                <td><strong>۵</strong></td>
+                <td>هوش مصنوعی ترافیک و تعقیب‌وگریز پلیس</td>
+                <td><span class="mono">09:00 – 11:00</span></td>
+                <td>۲ دقیقه</td>
+                <td>نمایش راهنمای تغییر لاین و پلیس در تعقیب</td>
+              </tr>
+              <tr>
+                <td><strong>۶</strong></td>
+                <td>ناوگان ۵ خودرو، گاراژ، اقتصاد و ۸ مأموریت</td>
+                <td><span class="mono">11:00 – 13:00</span></td>
+                <td>۲ دقیقه</td>
+                <td><strong>دموی زنده ۲:</strong> باز کردن گاراژ و صفحه مأموریت‌ها</td>
+              </tr>
+              <tr>
+                <td><strong>۷</strong></td>
+                <td>گرافیک، آب‌وهوای پویا، تله‌متری V2 و موبایل</td>
+                <td><span class="mono">13:00 – 15:00</span></td>
+                <td>۲ دقیقه</td>
+                <td><strong>دموی زنده ۳:</strong> اجرای ۲ ثانیه‌ای حالت بارانی یا غروب</td>
+              </tr>
+              <tr>
+                <td><strong>۸</strong></td>
+                <td>موتور صوتی رویه‌ای (Web Audio API)</td>
+                <td><span class="mono">15:00 – 17:00</span></td>
+                <td>۲ دقیقه</td>
+                <td>توضیح ساخت موسیقی سینث‌ویو بدون فایل MP3</td>
+              </tr>
+              <tr>
+                <td><strong>۹</strong></td>
+                <td>معماری نرم‌افزار و بهینه‌سازی ۶۰ فریم پایدار</td>
+                <td><span class="mono">17:00 – 19:00</span></td>
+                <td>۲ دقیقه</td>
+                <td>نشان دادن تنظیمات «حالت سبک» و ساختار کدها</td>
+              </tr>
+              <tr>
+                <td><strong>۱۰</strong></td>
+                <td>تقسیم کار تیم، آینده پروژه و جمع‌بندی</td>
+                <td><span class="mono">19:00 – 20:00</span></td>
+                <td>۱ دقیقه</td>
+                <td>جمع‌بندی نهایی و شروع پرسش‌وپاسخ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PART 1 -->
+      <article id="part-1" class="part part-first">
+        <div class="part-meta">
+          <span class="part-index">بخش ۰۱ از ۱۰</span>
+          <span class="part-timing">دقیقه ۰۰ تا ۰۲ · مدت: ۲ دقیقه</span>
+        </div>
+        <h2>مقدمه، معرفی تیم و ایده اصلی بازی «شبگرد»</h2>
+
+        <div class="speech-block">
+          <p>
+            سلام و وقت‌به‌خیر عرض می‌کنم خدمت استاد گرامی و دوستان عزیز. امروز می‌خواهیم پروژه درس مبانی بازی‌سازی خودمان را با نام <strong>«شبگرد: بزرگراه نئونی» (SHABGARD: Neon Highway)</strong> ارائه بدهیم. این پروژه حاصل کار تیمی چهار نفره ما یعنی <strong>رسول استواری، احسان کاظمی، مریم ناظم‌سادات و هانیه کاویانی</strong> است.
+          </p>
+          <p>
+            ایده اولیه ما خیلی ساده اما چالش‌برانگیز بود: می‌خواستیم یک بازی اتومبیل‌رانی <strong>آرکید با حال‌وهوای سایبرپانک</strong> بسازیم که بدون استفاده از موتورهای سنگین مثل یونیتی یا آنریل، <strong>صددرصد از صفر با جاوااسکریپت خالص و HTML5 Canvas</strong> پیاده‌سازی شود، اما وقتی بازیکن پشت فرمان می‌نشیند، واقعاً حس سرعت، هیجان و کنترل یک بازی مدرن را تجربه کند.
+          </p>
+          <p>
+            شاید بپرسید چه چیزی «شبگرد» را از یک بازی رانندگی دوبعدی معمولی جدا می‌کند؟ در بازی‌های رانندگی ساده، بازیکن فقط چپ و راست می‌رود تا به ماشین‌ها نخورد. اما ما دو لایه مهم به این ساختار اضافه کردیم: اول <strong>مکانیک‌های تاکتیکی سایبری</strong> مثل آهسته‌کردن زمان و هک‌کردن ماشین‌های جلو با پالس EMP، و دوم یک <strong>کابین تله‌متری زنده</strong> که دنده، دور موتور، توربو، فشار جانبی G و رادار GPS را لحظه‌به‌لحظه به بازیکن نشان می‌دهد.
+          </p>
+          <p>
+            بازی هم به‌صورت کامل تحت <strong>وب و موبایل (PWA)</strong> اجرا می‌شود و هم با استفاده از <strong>Electron و یک لانچر اختصاصی به زبان C#</strong> نسخه نصبی ویندوز دارد. در ادامه طی حدود هجده دقیقه آینده، بخش به بخش از گیم‌پلی و هوش مصنوعی گرفته تا صداگذاری و بهینه‌سازی فنی را همراه با اجرای زنده برایتان توضیح می‌دهم.
+          </p>
+        </div>
+
+        <div class="cue-box">
+          <div class="cue-label">راهنمای صفحه نمایش در این بخش</div>
+          منوی اصلی بازی روی پروژکتور باز باشد. وقتی اسم بازی و اعضای تیم را می‌گویید، به طراحی تمیز کارت مرکزی و اسامی تیم در پایین منو اشاره کنید.
+        </div>
+
+        <figure class="shot-plate">
+          <img src="docs/screenshots/01-title-menu.png" alt="صفحه منوی اصلی بازی شبگرد">
+          <figcaption class="shot-caption">
+            <span>تصویر مرجع بخش ۱: صفحه آغازین بازی (منوی اصلی، حالت‌های مسابقه و تیم توسعه)</span>
+            <span class="mono">00:00 – 02:00</span>
+          </figcaption>
+        </figure>
+
+        <div class="memory-strip">
+          <div class="memory-label">نکات کلیدی برای مرور سریع (بخش ۱)</div>
+          <ul class="memory-list">
+            <li>معرفی بازی «شبگرد: بزرگراه نئونی» و هر ۴ عضو تیم.</li>
+            <li>ساخت کامل از صفر با Canvas2D و جاوااسکریپت بدون موتور آماده + نسخه وب و دسکتاپ.</li>
+            <li>وجه تمایز اصلی: ترکیب رانندگی آرکید با مکانیک‌های سایبری و داشبورد تله‌متری زنده.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PART 2 -->
+      <article id="part-2" class="part">
+        <div class="part-meta">
+          <span class="part-index">بخش ۰۲ از ۱۰</span>
+          <span class="part-timing">دقیقه ۰۲ تا ۰۴ · مدت: ۲ دقیقه</span>
+        </div>
+        <h2>حلقه گیم‌پلی، حالت‌های مسابقه و ساختار مراحل</h2>
+
+        <div class="speech-block">
+          <p>
+            بیایید ببینیم تجربه بازیکن از لحظه‌ای که وارد بازی می‌شود چگونه شکل می‌گیرد. ما سعی کردیم <strong>اصطکاک شروع بازی</strong> را به صفر برسانیم؛ یعنی با یک کلیک روی «شروع مسابقه» یا زدن کلید <span class="kbd">Enter</span>، ماشین مستقیماً با سرعت ۸۵ کیلومتر بر ساعت وارد بزرگراه می‌شود و هیجان از ثانیه اول شروع می‌شود.
+          </p>
+          <p>
+            <strong>حلقه اصلی گیم‌پلی</strong> یک چرخه انگیزشی دو لایه دارد: در لحظه، بازیکن با لایی‌کشی و عبور خیلی نزدیک از کنار ماشین‌ها — که به آن <strong>Near Miss</strong> می‌گوییم — ضریب کمبو را تا <strong>۵ برابر</strong> بالا می‌برد و سکه می‌گیرد. در میان‌مدت هم این سکه‌ها و پاداش مأموریت‌ها را وارد <strong>گاراژ</strong> می‌کند تا ماشینش را ارتقا بدهد یا خودروهای سریع‌تر بخرد و به مراحل سخت‌تر برود.
+          </p>
+          <p>
+            برای اینکه بازی تکراری نشود، <strong>سه حالت مسابقه</strong> طراحی کرده‌ایم: حالت اول <strong>یک‌طرفه</strong> است که هر چهار لاین هم‌جهت هستند و برای تمرین و رکوردزنی عالی است. حالت دوم <strong>دوطرفه</strong> است که دو لاین چپ با خط دوبل زرد جدا شده و ماشین‌ها از روبه‌رو می‌آیند؛ ریسکش بالاست اما <strong>۲.۵ برابر امتیاز</strong> می‌دهد. حالت سوم هم <strong>بمب سرعت (Speed Bomb)</strong> است؛ در این حالت اگر سرعتتان به زیر ۷۵ کیلومتر بر ساعت بیفتد، تایمر ۱۰ ثانیه‌ای بمب فعال می‌شود و اگر دوباره گاز ندهید ماشین منفجر می‌شود!
+          </p>
+          <p>
+            علاوه بر این‌ها، یک <strong>مسیر پیشرفت ۴ مرحله‌ای</strong> هم داریم: از مرحله اول «نئون توکیو» با مسافت ۱.۵ کیلومتر شروع می‌شود، بعد مرحله دوم «طوفان ساحلی» با هوای بارانی و شروع تعقیب پلیس، مرحله سوم «تعقیب کوهستان» در غروب آفتاب با پلیس ۳ ستاره، و در نهایت مرحله چهارم «هسته نهایی سایبر» با ۴ کیلومتر مسافت و ۵ ستاره خطر. نکته خوبش این است که بعد از بردن هر مرحله، بازیکن هم می‌تواند برود مرحله بعد و هم همان‌جا <strong>حالت بی‌پایان (Endless)</strong> را ادامه بدهد.
+          </p>
+        </div>
+
+        <div class="memory-strip">
+          <div class="memory-label">نکات کلیدی برای مرور سریع (بخش ۲)</div>
+          <ul class="memory-list">
+            <li>حلقه بازی: رانندگی و Near Miss → کسب سکه و کمبو → ارتقا در گاراژ → فتح مراحل سخت‌تر.</li>
+            <li>۳ حالت: یک‌طرفه (x1)، دوطرفه (x2.5 امتیاز با ترافیک مقابل)، بمب سرعت (زیر ۷۵ km/h بمب فعال می‌شود).</li>
+            <li>۴ مرحله داستانی از ۱.۵ تا ۴ کیلومتر + قابلیت ادامه دادن در حالت بی‌پایان.</li>
+          </ul>
+        </div>
+
+        <div class="transition-line">
+          <strong>جمله پل به بخش بعدی:</strong> «حالا که ساختار کلی مراحل را دیدیم، بیایید بازی را زنده اجرا کنیم تا مهم‌ترین و جذاب‌ترین بخش شبگرد، یعنی مکانیک‌های سایبری را روی صفحه ببینید...»
+        </div>
+      </article>
+
+      <!-- PART 3 -->
+      <article id="part-3" class="part">
+        <div class="part-meta">
+          <span class="part-index">بخش ۰۳ از ۱۰</span>
+          <span class="part-timing">دقیقه ۰۴ تا ۰۷ · مدت: ۳ دقیقه</span>
+        </div>
+        <h2>مکانیک‌های سایبری: زمان آهسته، هک EMP و نیترو (همراه با دموی زنده ۱)</h2>
+
+        <div class="speech-block">
+          <p>
+            اینجا دقیقاً همان نقطه‌ای است که «شبگرد» هویت خودش را پیدا می‌کند. علاوه بر نوار <strong>نیتروژن</strong> که با کلید <span class="kbd">Space</span> فعال می‌شود و شعله اگزوز، کشیدگی میدان دید و سرعت انفجاری می‌دهد، بازیکن یک منبع انرژی جداگانه به نام <strong>توان سایبری (Cyber Energy)</strong> دارد که سقف آن ۱۰۰ واحد است و در طول رانندگی به‌صورت خودکار با نرخ ۷.۵ واحد در ثانیه شارژ می‌شود.
+          </p>
+          <p>
+            از این انرژی می‌توانید برای دو قابلیت تاکتیکی استفاده کنید. قابلیت اول <strong>اتساع زمان ماتریسی یا اسلوموشن</strong> با نگه داشتن کلید <span class="kbd">SHIFT</span> است. وقتی وارد ترافیک فشرده می‌شوید و راهی برای عبور نیست، SHIFT را نگه می‌دارید؛ ضریب زمان کل دنیای بازی به <strong>۳۵ درصد</strong> کاهش پیدا می‌کند، اما نکته ظریف طراحی اینجاست که <strong>سرعت واکنش فرمان ماشین شما روی ۷۲ درصد حفظ می‌شود</strong>! یعنی دنیا کند می‌شود ولی ماشین شما همچنان چابک است و می‌توانید مثل فیلم ماتریکس از میان دو کامیون رد شوید. همزمان رد شبح (Ghost Trail) پشت ماشین می‌افتد و صدای بازی حالت خفه و زیرآب پیدا می‌کند.
+          </p>
+          <p>
+            قابلیت دوم <strong>هک مسیر و پالس EMP</strong> با کلید <span class="kbd">E</span> یا <span class="kbd">F</span> است. اگر به پنل سمت راست نگاه کنید، یک <strong>اسکنر سایبری زنده</strong> داریم که به‌صورت خودکار روی نزدیک‌ترین ماشین جلوی شما تا فاصله ۴۸۰ پیکسل قفل می‌کند و لیزر هدف‌گیری روی آن می‌اندازد. وقتی کلید E را می‌زنید، ۲۸ واحد انرژی مصرف می‌شود و دو اتفاق هوشمند می‌افتد:
+          </p>
+          <p>
+            اگر هدف یک <strong>ماشین ترافیک عادی</strong> باشد، سیستم فرمان آن هک می‌شود و به‌صورت خودکار به لاین کناری کشیده می‌شود تا مسیر شما باز شود و ۱۸۰ امتیاز و ۲ سکه جایزه می‌گیرید. اما اگر هدف <strong>ماشین گشت پلیس</strong> باشد، پالس EMP سیستم برق پلیس را به مدت <strong>۴.۵ ثانیه کامل فلج می‌کند</strong>، جرقه‌های آبی دورش می‌زند و از تعقیب شما عقب می‌ماند، و به شما ۳۵۰ امتیاز و ۵ سکه پاداش می‌دهد.
+          </p>
+        </div>
+
+        <div class="cue-box">
+          <div class="cue-label">دموی زنده ۱ (حدود ۶۰ ثانیه حین صحبت)</div>
+          روی «شروع مسابقه» در حالت <strong>یک‌طرفه · شب تاریک</strong> کلیک کنید. چند ثانیه رانندگی کنید، یک بار <span class="kbd">Space</span> بزنید تا نیترو دیده شود، بعد نزدیک دو ماشین <span class="kbd">SHIFT</span> را ۲ ثانیه نگه دارید تا رد شبح و کند شدن زمان مشخص شود، و در آخر وقتی اسکنر روی یک ماشین قفل شد کلید <span class="kbd">E</span> را بزنید تا کنار رفتن ماشین را ببینند. بعد کلید <span class="kbd">P</span> یا <span class="kbd">ESC</span> بزنید تا بازی مکث کند و ادامه دهید.
+        </div>
+
+        <figure class="shot-plate">
+          <img src="docs/screenshots/03-gameplay-slowmo.png" alt="لحظه فعال‌سازی اسلوموشن و قفل اسکنر سایبری">
+          <figcaption class="shot-caption">
+            <span>تصویر مرجع بخش ۳: اسلوموشن فعال با رد شبح (Ghost Trail)، وینیت آبی و قفل لیزری اسکنر سایبری روی هدف</span>
+            <span class="mono">04:00 – 07:00</span>
+          </figcaption>
+        </figure>
+
+        <div class="memory-strip">
+          <div class="memory-label">نکات کلیدی برای مرور سریع (بخش ۳)</div>
+          <ul class="memory-list">
+            <li>نیترو (<span class="kbd">Space</span>) برای سرعت بالا؛ توان سایبری (۱۰۰ واحد، شارژ خودکار) برای دو مهارت تاکتیکی.</li>
+            <li>اسلوموشن (<span class="kbd">SHIFT</span>): دنیای بازی ۳۵٪ کند می‌شود ولی فرمان بازیکن ۷۲٪ چابک می‌ماند + رد شبح + فیلتر صوتی.</li>
+            <li>هک EMP (<span class="kbd">E</span>): قفل خودکار اسکنر؛ ترافیک را کنار می‌زند و پلیس را ۴.۵ ثانیه فلج می‌کند.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PART 4 -->
+      <article id="part-4" class="part">
+        <div class="part-meta">
+          <span class="part-index">بخش ۰۴ از ۱۰</span>
+          <span class="part-timing">دقیقه ۰۷ تا ۰۹ · مدت: ۲ دقیقه</span>
+        </div>
+        <h2>فیزیک خودرو، کنترل‌ها و حس ضربه (Game Feel)</h2>
+
+        <div class="speech-block">
+          <p>
+            یکی از مهم‌ترین بخش‌های هر بازی مسابقه‌ای، <strong>حس رانندگی و فیزیک کنترل</strong> است. در بازی شبگرد، تمام محاسبات حرکتی بر اساس <strong>زمان دلتا (Delta Time)</strong> نوشته شده و سقف آن محدود شده تا چه روی مانیتور ۶۰ هرتز و چه روی مانیتور ۱۴۴ هرتز، سرعت بازی دقیقاً یکسان باشد و هیچ‌وقت در اثر یک مکث کوتاه، ماشین از صفحه بیرون نپرد.
+          </p>
+          <p>
+            وقتی فرمان را به چپ یا راست می‌چرخانید، ماشین یک حرکت خشک خطی ندارد؛ بلکه <strong>شتاب عرضی، اینرسی و زاویه چرخش بدنه (دریفت)</strong> محاسبه می‌شود. از روی همین شتاب عرضی، مقدار <strong>فشار جانبی G-Force</strong> به‌صورت واقعی حساب می‌شود و روی تله‌متری نمایش داده می‌شود. همچنین شرایط محیط واقعاً روی فیزیک اثر می‌گذارد: مثلاً در <strong>هوای بارانی</strong> چسبندگی لاستیک از ۹۹ درصد به <strong>۷۴ درصد</strong> افت می‌کند و کنترل ماشین لغزنده‌تر می‌شود، یا اگر روی <strong>لکه روغن</strong> وسط جاده بروید، ماشین دچار سر خوردن لحظه‌ای می‌شود.
+          </p>
+          <p>
+            در بخش کنترل‌ها یک نکته کاربردی خیلی خوب هم رعایت کردیم: برای بازیکن ایرانی بارها پیش می‌آید که کیبوردش روی زبان فارسی مانده و کلیدهای WASD کار نمی‌کنند. ما در کنترلر ورودی، علاوه‌بر کلیدهای <span class="kbd">W A S D</span> و جهت‌نماها، <strong>معادل فارسی کلیدها (ص، ش، س، ی، ث، ب)</strong> را هم نگاشت کردیم تا بدون نیاز به تغییر زبان ویندوز، بازی بی‌وقفه کار کند. روی موبایل هم دکمه‌های لمسی چپ/راست، نیترو و اسلوموشن به‌طور خودکار فعال می‌شوند.
+          </p>
+          <p>
+            در نهایت برای حس ضربه یا همان <strong>Game Feel</strong>، تکنیکی به نام <strong>Hitstop</strong> پیاده کردیم: لحظه برخورد با ماشین یا انفجار EMP روی پلیس، شبیه‌سازی برای ۵۰ میلی‌ثانیه مکث می‌کند و همزمان لرزش دوربین، فلش قرمز حاشیه صفحه و پاشش جرقه اجرا می‌شود. همین مکث چندصدم ثانیه‌ای باعث می‌شود هر تصادف یا هک، وزن و کوبندگی واقعی داشته باشد.
+          </p>
+        </div>
+
+        <div class="memory-strip">
+          <div class="memory-label">نکات کلیدی برای مرور سریع (بخش ۴)</div>
+          <ul class="memory-list">
+            <li>فیزیک مبتنی بر Delta Time (مستقل از نرخ تازه‌سازی مانیتور) + محاسبه واقعی G-Force و زاویه دریفت.</li>
+            <li>تاثیر واقعی محیط: افت چسبندگی تایر در باران به ۷۴٪ و لیز خوردن روی لکه روغن.</li>
+            <li>پشتیبانی همزمان از WASD، جهت‌نما، کیبورد فارسی و کنترل لمسی موبایل + تکنیک Hitstop در برخوردها.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PART 5 -->
+      <article id="part-5" class="part">
+        <div class="part-meta">
+          <span class="part-index">بخش ۰۵ از ۱۰</span>
+          <span class="part-timing">دقیقه ۰۹ تا ۱۱ · مدت: ۲ دقیقه</span>
+        </div>
+        <h2>هوش مصنوعی ترافیک و سیستم تعقیب‌وگریز پلیس</h2>
+
+        <div class="speech-block">
+          <p>
+            در یک بازی اتوبانی، اگر ترافیک تصادفی و بی‌منطق ساخته شود، ممکن است هر چهار لاین همزمان بسته شوند و بازیکن بدون هیچ تقصیری ببازد. ما در ماژول <strong>هوش مصنوعی ترافیک</strong> یک الگوریتم ایمنی برای تولید خودروها نوشتیم که فاصله طولی ایمن را چک می‌کند و مطمئن می‌شود همیشه حداقل یک مسیر قابل عبور یا تاکتیکی برای بازیکن باز بماند.
+          </p>
+          <p>
+            ترافیک جاده شامل سه کلاس مختلف است: <strong>سدان‌های تندرو، شاسی‌بلندها (SUV) و کامیون‌های سنگین</strong>. این ماشین‌ها صرفاً یک خط صاف نمی‌روند؛ بلکه <strong>هوش مصنوعی تغییر لاین</strong> دارند. اما برای اینکه بازیکن غافلگیر نشود، هر ماشینی که قصد تغییر لاین دارد، اول <strong>چراغ راهنمای زرد چشمک‌زن</strong> خودش را روشن می‌کند تا بازیکن فرصت واکنش داشته باشد. علاوه بر این، یک سیستم <strong>ضدتداخل</strong> بین خود ماشین‌های ترافیک کار می‌کند تا اگر یک سدان سریع به پشت کامیون کند رسید، سرعتش را کم کند و داخل کامیون نرود.
+          </p>
+          <p>
+            اما بخش هیجان‌انگیزتر، <strong>سیستم تعقیب پلیس (Police Heat)</strong> است. از سطح ۱ تا ۵ ستاره، با بالا رفتن سرعت و مسافت بازیکن، ماشین‌های گشت ویژه با آژیر قرمز و آبی وارد تعقیب می‌شوند. هوش مصنوعی پلیس دو تاکتیک دارد: در سطح‌های پایین‌تر، از عقب سرعت می‌گیرد و سعی می‌کند به شما برسد و ضربه بزند؛ اما در سطح‌های بالاتر، وارد <strong>تاکتیک محاصره جناحین</strong> می‌شود و کنار ماشین شما قرار می‌گیرد تا به سمت گاردریل یا ترافیک هلتان بدهد. تنها راه هوشمندانه برای فرار از محاصره، ترکیب اسلوموشن و زدن پالس EMP است.
+          </p>
+        </div>
+
+        <div class="memory-strip">
+          <div class="memory-label">نکات کلیدی برای مرور سریع (بخش ۵)</div>
+          <ul class="memory-list">
+            <li>اسپاون هوشمند ترافیک (سدان، SUV، کامیون) بدون دیوار غیرقابل‌عبور + سیستم ضدتداخل بین ماشین‌ها.</li>
+            <li>تغییر لاین هوشمند با چراغ راهنمای هشدار قبل از حرکت.</li>
+            <li>تعقیب پلیس از ۱ تا ۵ ستاره با تاکتیک سرعت‌گیری از عقب و محاصره از جناحین.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PART 6 -->
+      <article id="part-6" class="part">
+        <div class="part-meta">
+          <span class="part-index">بخش ۰۶ از ۱۰</span>
+          <span class="part-timing">دقیقه ۱۱ تا ۱۳ · مدت: ۲ دقیقه</span>
+        </div>
+        <h2>ناوگان ۵ خودرو، گاراژ تیونینگ، اقتصاد و مأموریت‌ها (همراه با دموی زنده ۲)</h2>
+
+        <div class="speech-block">
+          <p>
+            برای ایجاد انگیزه ادامه بازی، یک سیستم <strong>اقتصاد و پیشرفت کامل</strong> ساخته‌ایم که تمام اطلاعات آن به‌صورت خودکار در حافظه مرورگر (localStorage) ذخیره می‌شود تا پیشرفت بازیکن از بین نرود.
+          </p>
+          <p>
+            در بخش <strong>گاراژ</strong>، پنج خودروی متفاوت با شخصیت رانندگی کاملاً متمایز داریم: از ماشین شروع‌کننده رایگان یعنی <strong>Cyber Hatch</strong> با حداکثر سرعت ۱۴۰ شروع می‌شود، بعد <strong>Muscle GT 69</strong> با شتاب کلاسیک، <strong>Tokyo RX-Drift</strong> با فرمان‌پذیری فوق‌العاده، <strong>Interceptor V8</strong> که خودروی گشت ویژه پلیس است، و در نهایت ابرخودروی <strong>Hyper Cyber 2077</strong> با سرعت پایه ۲۵۰ کیلومتر بر ساعت.
+          </p>
+          <p>
+            روی هر خودرو می‌توانید <strong>پنج شاخص فنی</strong> یعنی حداکثر سرعت، شتاب، فرمان‌پذیری، ترمز و ظرفیت نیترو را در پنج سطح ارتقا بدهید و همزمان <strong>رنگ بدنه و رنگ نور نئون زیر ماشین (Underglow)</strong> را به‌دلخواه شخصی‌سازی کنید. نکته فنی جالب اینجاست که ما تصویر هر ماشین را به‌صورت خودکار <strong>کروماکی و برش دقیق (Auto-Crop)</strong> می‌کنیم تا هیچ حاشیه اضافی نداشته باشد و سایه و نور زیر ماشین کاملاً طبیعی روی آسفالت بنشیند.
+          </p>
+          <p>
+            در کنار گاراژ، <strong>۸ مأموریت متنوع</strong> هم طراحی شده؛ بخشی از آن‌ها تک‌راند هستند (مثل ثبت ۵ لایی‌کشی، رسیدن به سرعت ۲۰۰، یا ۳ بار هک موفق در یک مسابقه) و بخشی دیگر تجمعی هستند (مثل طی کردن مجموع ۵ کیلومتر یا ۲۰ ثانیه نیترو). با تکمیل هر مأموریت، بین ۳۰۰ تا ۶۰۰ سکه پاداش می‌گیرید و مأموریت فعال بعدی را حتی حین رانندگی روی پنل سمت راست صفحه می‌بینید.
+          </p>
+        </div>
+
+        <div class="cue-box">
+          <div class="cue-label">دموی زنده ۲ (حدود ۳۰ ثانیه)</div>
+          به منوی اصلی برگردید، اول <strong>گاراژ ماشین‌ها</strong> را باز کنید و بین ۲ یا ۳ خودرو جابه‌جا شوید تا نمایش زنده خودرو، نور زیر ماشین و نوارهای ارتقا دیده شود. سپس پنجره <strong>مأموریت‌ها و چالش‌ها</strong> را باز کنید و آمار کل راننده را نشان دهید.
+        </div>
+
+        <div class="shot-grid-2">
+          <figure class="shot-plate">
+            <img src="docs/screenshots/06-garage-tuning.png" alt="نمایشگاه گاراژ و ارتقای خودروها">
+            <figcaption class="shot-caption"><span>گاراژ و شخصی‌سازی خودروها</span></figcaption>
+          </figure>
+          <figure class="shot-plate">
+            <img src="docs/screenshots/07-missions.png" alt="صفحه مأموریت‌ها و آمار راننده">
+            <figcaption class="shot-caption"><span>۸ مأموریت و آمار تجمعی</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="memory-strip">
+          <div class="memory-label">نکات کلیدی برای مرور سریع (بخش ۶)</div>
+          <ul class="memory-list">
+            <li>۵ خودرو از Cyber Hatch رایگان تا Hyper Cyber 2077 (سرعت پایه ۲۵۰) + ذخیره دائمی پیشرفت.</li>
+            <li>۵ بخش ارتقای فنی + رنگ‌آمیزی زنده بدنه و نور زیر ماشین + برش خودکار اسپرایت‌ها.</li>
+            <li>۸ مأموریت تک‌راند و تجمعی با پاداش ۳۰۰ تا ۶۰۰ سکه و نمایش زنده در HUD.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PART 7 -->
+      <article id="part-7" class="part">
+        <div class="part-meta">
+          <span class="part-index">بخش ۰۷ از ۱۰</span>
+          <span class="part-timing">دقیقه ۱۳ تا ۱۵ · مدت: ۲ دقیقه</span>
+        </div>
+        <h2>گرافیک، آب‌وهوای پویا، داشبورد تله‌متری و واکنش‌گرایی موبایل (دموی زنده ۳)</h2>
+
+        <div class="speech-block">
+          <p>
+            از نظر بصری، تلاش ما این بود که رابط کاربری (HUD) هم چشم‌نواز باشد و هم <strong>کوچک‌ترین مزاحمتی برای دید جاده ایجاد نکند</strong>. روی نمایشگرهای دسکتاپ، فضای صفحه به سه ستون کاملاً منظم تقسیم شده است: جاده اصلی در وسط بدون هیچ عنصر مزاحمی، <strong>پنل تله‌متری V2</strong> در سمت چپ (شامل دنده، دور موتور RPM، فشار توربو، شتاب جانبی G و دمای تایر)، و <strong>رادار GPS و اسکنر سایبری</strong> در سمت راست.
+          </p>
+          <p>
+            برای اینکه حس زنده‌بودن محیط منتقل شود، <strong>سه اتمسفر آب‌وهوایی</strong> ساختیم: <strong>شب نئونی</strong> با مخروط نور چراغ‌های جلو و استخرهای نور کنار گاردریل؛ <strong>باران شدید</strong> با ذرات رگبار مورب، پاشش آب از زیر لاستیک و آسفالت تیره مرطوب؛ و <strong>غروب سینث‌ویو</strong> با آسمان گرم نارنجی-بنفش و کنتراست بالا برای سرعت‌های زیاد.
+          </p>
+          <p>
+            همچنین دو زاویه دوربین داریم: دید استاندارد بالا به پایین (Top-Down) و <strong>حالت سه‌بعدی پرسپکتیو</strong> که حس عمق بیشتری می‌دهد. روی صفحه نمایش موبایل هم چیدمان رابط کاربری به‌صورت خودکار ساده‌سازی می‌شود؛ پنل‌های جانبی سنگین پنهان می‌شوند تا کل عرض صفحه در اختیار جاده باشد و دکمه‌های لمسی در دسترس شست دست قرار بگیرند.
+          </p>
+        </div>
+
+        <div class="cue-box">
+          <div class="cue-label">دموی زنده ۳ (حدود ۲۰ ثانیه)</div>
+          در منو، آب‌وهوا را روی <strong>«هوای بارانی»</strong> یا <strong>«غروب آفتاب»</strong> بگذارید و چند ثانیه کوتاه شروع کنید تا تغییر کامل فضا، نورپردازی، رگبار باران و افت چسبندگی به <span class="mono">74% WET</span> در تله‌متری سمت چپ دیده شود.
+        </div>
+
+        <div class="shot-grid-2">
+          <figure class="shot-plate">
+            <img src="docs/screenshots/04-gameplay-rain.png" alt="گیم‌پلی در هوای بارانی شدید">
+            <figcaption class="shot-caption"><span>هوای بارانی: رگبار مورب و چسبندگی ۷۴٪</span></figcaption>
+          </figure>
+          <figure class="shot-plate">
+            <img src="docs/screenshots/05-gameplay-sunset.png" alt="گیم‌پلی در غروب آفتاب و حالت دوطرفه">
+            <figcaption class="shot-caption"><span>غروب نئونی: حالت دوطرفه و خط دوبل زرد</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="memory-strip">
+          <div class="memory-label">نکات کلیدی برای مرور سریع (بخش ۷)</div>
+          <ul class="memory-list">
+            <li>چیدمان ۳ ستونه بدون هم‌پوشانی: تله‌متری چپ، جاده وسط، رادار GPS و اسکنر راست.</li>
+            <li>۳ اتمسفر مجزا (شب، باران، غروب) + ۲ زاویه دوربین + ذرات دود، جرقه و نور چراغ.</li>
+            <li>واکنش‌گرایی کامل در موبایل بدون روی‌هم‌افتادگی المان‌ها.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PART 8 -->
+      <article id="part-8" class="part">
+        <div class="part-meta">
+          <span class="part-index">بخش ۰۸ از ۱۰</span>
+          <span class="part-timing">دقیقه ۱۵ تا ۱۷ · مدت: ۲ دقیقه</span>
+        </div>
+        <h2>موتور صوتی رویه‌ای بدون فایل صوتی (Web Audio API)</h2>
+
+        <div class="speech-block">
+          <p>
+            یکی از بخش‌های فنی که خودمان خیلی به آن افتخار می‌کنیم، <strong>سیستم صدا و موسیقی بازی</strong> است. اگر پوشه فایل‌های پروژه را ببینید، <strong>حتی یک فایل MP3 یا WAV در کل بازی وجود ندارد!</strong> تمام موسیقی متن و تمام افکت‌های صوتی، به‌صورت زنده و ریاضی با استفاده از <strong>Web Audio API</strong> در مرورگر تولید می‌شوند.
+          </p>
+          <p>
+            مزیت این کار چیست؟ اول اینکه حجم بازی به شدت پایین می‌ماند و در کمتر از یک ثانیه بارگذاری می‌شود؛ دوم اینکه صداها کاملاً <strong>پویا و واکنش‌گرا</strong> هستند. مثلاً برای موسیقی متن، یک <strong>سکوئنسر ۱۶ مرحله‌ای در سبک Retro Synthwave</strong> با گام رِ مینور و تمپو ۱۲۴ ضرب در دقیقه کدنویسی کردیم که درام کیک، اسنیر، های‌هت، بیس و آرپژیوی نئونی را لحظه‌به‌لحظه می‌نوازد.
+          </p>
+          <p>
+            برای صدای ماشین هم از نوسان‌ساز موج دندانه‌اره‌ای استفاده کردیم که فرکانس آن از ۴۵ تا ۲۸۰ هرتز دقیقاً <strong>همگام با سرعت و تعویض دنده ماشین</strong> تغییر می‌کند. حتی وقتی وارد حالت <strong>اسلوموشن</strong> می‌شوید، یک فیلتر پایین‌گذر (Low-Pass Filter) به‌صورت زنده روی صدای موتور و محیط اعمال می‌شود تا دقیقاً حس کشیده‌شدن زمان را بشنوید. افکت‌های بوق، جیر ترمز، سوت Near Miss، آژیر پلیس و انفجار ساب‌بیس EMP همگی به همین شکل رویه‌ای ساخته شده‌اند و بازیکن می‌تواند در تنظیمات ولوم موسیقی و افکت‌ها را جداگانه کنترل کند.
+          </p>
+        </div>
+
+        <div class="memory-strip">
+          <div class="memory-label">نکات کلیدی برای مرور سریع (بخش ۸)</div>
+          <ul class="memory-list">
+            <li>صفر فایل MP3/WAV — تولید کامل موسیقی و افکت‌ها به‌صورت بلادرنگ با Web Audio API.</li>
+            <li>سکوئنسر ۱۶ استپی سینث‌ویو (D Minor, 124 BPM) + صدای موتور هماهنگ با سرعت و دنده.</li>
+            <li>فیلتر Low-Pass زنده هنگام اسلوموشن و کنترل مستقل ولوم موسیقی و افکت‌ها در تنظیمات.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PART 9 -->
+      <article id="part-9" class="part">
+        <div class="part-meta">
+          <span class="part-index">بخش ۰۹ از ۱۰</span>
+          <span class="part-timing">دقیقه ۱۷ تا ۱۹ · مدت: ۲ دقیقه</span>
+        </div>
+        <h2>معماری نرم‌افزار و مهندسی بهینه‌سازی ۶۰ فریم پایدار</h2>
+
+        <div class="speech-block">
+          <p>
+            در بخش فنی، کدنویسی پروژه را کاملاً <strong>ماژولار</strong> انجام دادیم تا هر بخش مسئولیت شفاف خودش را داشته باشد: موتور اصلی و حلقه بازی در <span class="mono">game.js</span>، ناوگان و رندر خودروها در <span class="mono">cars.js</span>، هوش مصنوعی ترافیک و پلیس در <span class="mono">traffic.js</span>، ذرات و آب‌وهوا در <span class="mono">particles.js</span>، موتور صوتی در <span class="mono">audio.js</span>، مأموریت‌ها در <span class="mono">missions.js</span> و منطق ریاضی و توابع خالص در <span class="mono">sim-utils.js</span> که برایش <strong>۸ تست خودکار واحد (Unit Tests)</strong> نوشته‌ایم.
+          </p>
+          <p>
+            یک چالش خیلی واقعی که در تست‌های ما پیش آمد این بود که نسخه اولیه روی لپ‌تاپ‌های ضعیف‌تر بدون کارت گرافیک مجزا دچار <strong>افت فریم و لگ</strong> می‌شد. ما با تحلیل دقیق چرخه رندر، گلوگاه‌ها را پیدا کردیم و پنج بهینه‌سازی اساسی روی موتور اعمال کردیم:
+          </p>
+          <p>
+            اول، <strong>حذف کامل فیلترهای سنگین <span class="mono">backdrop-filter</span></strong> از روی المان‌های HUD که کارت گرافیک را هنگام رندر ۶۰ فریم خفه می‌کردند. دوم، <strong>پیش‌رندر کردن گرافیک‌های تکراری در حافظه نهان (Offscreen Canvas)</strong>؛ یعنی آسمان، گرادیان جاده، نور چراغ‌ها، نور زیر ماشین و وینیت‌ها فقط یک بار تولید می‌شوند و در هر فریم فقط کپی می‌شوند. سوم، <strong>محدود کردن ناحیه رسم آسفالت به دقیقاً عرض جاده</strong> به جای رسم چند برابر صفحه. چهارم، <strong>کاهش نرخ به‌روزرسانی متن‌های DOM به ۱۶ هرتز</strong> و رادار به ۱۵ هرتز همراه با چک‌کردن تغییر مقدار، تا مرورگر الکی ۶۰ بار در ثانیه DOM را دستکاری نکند.
+          </p>
+          <p>
+            و در نهایت پنجم، یک گزینه اختصاصی به نام <strong>«حالت سبک (Low-Spec Mode)»</strong> به منوی تنظیمات اضافه کردیم که با یک کلیک، سقف ذرات را محدود می‌کند و جزئیات تزئینی اضافه را خاموش می‌کند تا بازی حتی روی قدیمی‌ترین سیستم‌های کلاسی هم کاملاً روان و ۶۰ فریم اجرا شود.
+          </p>
+        </div>
+
+        <div class="cue-box">
+          <div class="cue-label">نکته امتیازآور برای استاد</div>
+          این بخش نشان می‌دهد پروژه شما فقط یک دمو نیست و درک واقعی از <strong>پروفایلینگ، مدیریت حافظه، بهینه‌سازی GPU/DOM و تست واحد</strong> دارید. اگر فرصت داشتید پنجره «تنظیمات سیستم» را باز کنید و کلید «حالت سبک (بهینه برای سیستم‌های ضعیف)» را نشان بدهید.
+        </div>
+
+        <div class="memory-strip">
+          <div class="memory-label">نکات کلیدی برای مرور سریع (بخش ۹)</div>
+          <ul class="memory-list">
+            <li>معماری ۷ ماژول جداگانه + ۸ تست خودکار واحد روی منطق شبیه‌سازی و سرور.</li>
+            <li>۵ بهینه‌سازی کلیدی برای ۶۰FPS: حذف backdrop-filter، کش Offscreen، حذف رسم اضافه آسفالت، آپدیت ۱۶Hz روی DOM، و کلید حالت سبک (Low-Spec).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PART 10 -->
+      <article id="part-10" class="part">
+        <div class="part-meta">
+          <span class="part-index">بخش ۱۰ از ۱۰</span>
+          <span class="part-timing">دقیقه ۱۹ تا ۲۰ · مدت: ۱ دقیقه</span>
+        </div>
+        <h2>تقسیم کار تیم، چشم‌انداز آینده و جمع‌بندی نهایی</h2>
+
+        <div class="speech-block">
+          <p>
+            در پایان، خلاصه‌ای از تقسیم وظایف تیممان را عرض می‌کنم: <strong>رسول استواری</strong> مسئولیت معماری موتور اصلی، ماشین وضعیت، مکانیک‌های سایبری و یکپارچه‌سازی نهایی را بر عهده داشت؛ <strong>احسان کاظمی</strong> روی مدل فیزیک خودرو، کنترلر دسکتاپ و بسته‌بندی ویندوز (Electron و لانچر C#) کار کرد؛ <strong>مریم ناظم‌سادات</strong> طراحی رابط کاربری سایبرپانکی، سیستم ذرات، آب‌وهوا و پردازش اسپرایت‌ها را انجام داد؛ و <strong>هانیه کاویانی</strong> هوش مصنوعی ترافیک و پلیس، موتور صوتی Web Audio و سیستم مأموریت‌ها و گاراژ را پیاده‌سازی کرد.
+          </p>
+          <p>
+            برای فاز بعدی توسعه هم سه هدف مشخص در نقشه راه داریم: اضافه کردن <strong>پشتیبانی از دسته بازی (Gamepad API)</strong> با لرزش هپتیک، راه‌اندازی <strong>تابلوی رکوردهای آنلاین</strong> برای رقابت بین بازیکنان، و طراحی یک <strong>نبرد با باس (Boss)</strong> در انتهای مرحله چهارم.
+          </p>
+          <p>
+            خیلی ممنون از توجه استاد گرامی و همراهی دوستان عزیز. اگر سؤالی درباره طراحی بازی، هوش مصنوعی یا جزئیات فنی کدها دارید، با کمال میل در خدمت هستم.
+          </p>
+        </div>
+      </article>
+
+      <!-- PROFESSOR Q&A APPENDIX -->
+      <section id="qa-appendix" class="part">
+        <div class="part-meta">
+          <span class="part-index">پیوست آمادگی پرسش‌وپاسخ</span>
+          <span class="part-timing">برای دقایق پس از ارائه</span>
+        </div>
+        <h2>۸ سؤال احتمالی استاد و پاسخ‌های کوتاه و مطمئن</h2>
+
+        <div class="qa-grid">
+          <div class="qa-item">
+            <div class="qa-q">۱. چرا از موتور آماده مثل Unity یا Godot استفاده نکردید و با Canvas2D نوشتید؟</div>
+            <div class="qa-a">هدف ما در درس مبانی بازی‌سازی این بود که تمام مفاهیم پایه مثل Game Loop، فیزیک مستقل از فریم، تشخیص برخورد، مدیریت ذرات، هوش مصنوعی و بهینه‌سازی رندر را خودمان از صفر پیاده کنیم و بفهمیم پشت صحنه یک موتور بازی واقعاً چه می‌گذرد؛ ضمن اینکه خروجی ما حجم بسیار پایینی دارد و هم روی مرورگر و موبایل و هم به‌عنوان برنامه ویندوز اجرا می‌شود.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q">۲. تشخیص برخورد (Collision Detection) در بازی چطور انجام می‌شود؟</div>
+            <div class="qa-a">از الگوریتم سریع AABB (برخورد جعبه‌ای هم‌راستا با محورها) با ضریب بخشش (Forgiveness Margin) روی ابعاد واقعی اسپرایت‌ها استفاده کردیم تا برخوردها منصفانه باشد و بازیکن احساس نکند با فضای خالی اطراف ماشین تصادف کرده است. برای تشخیص Near Miss هم یک حاشیه نزدیک‌تر در اطراف جعبه برخورد چک می‌شود.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q">۳. چطور مطمئن شدید در سرعت‌های بالا یا مانیتورهای با نرخ تازه‌سازی مختلف، سرعت بازی به هم نمی‌ریزد؟</div>
+            <div class="qa-a">تمام حرکت‌ها، شتاب، مصرف انرژی و تایمرها در مقدار Delta Time ضرب می‌شوند و این مقدار در تابع <code>clampFrameDelta</code> به حداکثر ۵۰ میلی‌ثانیه محدود شده تا اگر تب مرورگر عوض شد یا سیستم لحظه‌ای مکث کرد، ماشین ناگهان جهش نکند.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q">۴. اگر سرعت سیستم خیلی پایین باشد چه اتفاقی برای بازی می‌افتد؟</div>
+            <div class="qa-a">علاوه بر بهینه‌سازی‌های دائمی مثل حذف backdrop-filter، کش‌کردن گرادیان‌ها در Offscreen Canvas و محدود کردن آپدیت DOM به ۱۶ هرتز، یک حالت اختصاصی «حالت سبک (Low-Spec)» در تنظیمات داریم که سقف ذرات را به ۵۵ عدد کاهش می‌دهد و افکت‌های تزئینی را می‌بندد تا گیم‌پلی روان بماند.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q">۵. از کجا مطمئن می‌شوید ترافیک هر چهار لاین را همزمان نبندد؟</div>
+            <div class="qa-a">در سیستم اسپاون ترافیک، قبل از قرار دادن خودروی جدید، فاصله عمودی ایمن با خودروهای لاین‌های مجاور چک می‌شود و حداکثر تراکم همزمان محدود است تا همیشه یک فضای عبور یا فرصت استفاده از اسلوموشن و هک برای بازیکن وجود داشته باشد.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q">۶. در حالت اسلوموشن اگر همه‌چیز کند شود، کنترل ماشین هم کسل‌کننده نمی‌شود؟</div>
+            <div class="qa-a">دقیقاً به همین نکته توجه کردیم! ضریب زمان برای ترافیک و محیط روی ۰.۳۵ می‌آید، اما برای پاسخ فرمان بازیکن ضریب ۰.۷۲ اعمال می‌شود. همین تفاوت باعث می‌شود بازیکن حس واکنش سریع و قهرمانانه داشته باشد و بتواند لایی‌های دقیق بزند.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q">۷. داده‌های سکه‌ها، خودروهای خریداری‌شده و مأموریت‌ها کجا ذخیره می‌شوند؟</div>
+            <div class="qa-a">در ساختار محلی مرورگر (<code>localStorage</code>) با کلیدهای مجزا برای گاراژ، آمار کلی، تنظیمات و مأموریت‌ها ذخیره می‌شوند، بنابراین حتی بعد از بستن برنامه و باز کردن مجدد، تمام خریدها، ارتقاها و رکوردها حفظ می‌شوند.</div>
+          </div>
+
+          <div class="qa-item">
+            <div class="qa-q">۸. تست نرم‌افزار را چطور انجام دادید؟</div>
+            <div class="qa-a">توابع خالص شبیه‌سازی مثل محاسبه تله‌متری، سطح خطر پلیس، برخورد، Near Miss و برش آلفای اسپرایت‌ها را در ماژول جداگانه <code>sim-utils.js</code> قرار دادیم و با <code>node:test</code> هشت تست خودکار نوشتیم؛ همچنین بازی را هم روی دسکتاپ و هم روی ابعاد موبایل به‌صورت زنده تست کردیم.</div>
+          </div>
+        </div>
+
+        <footer class="doc-footer">
+          <span>راهنمای ارائه ۲۰ دقیقه‌ای — SHABGARD: Neon Highway · پروژه درس مبانی بازی‌سازی</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Practice Rehearsal Timer (20-minute tracker)
+      const display = document.getElementById('timer-display');
+      const toggleBtn = document.getElementById('btn-timer-toggle');
+      const resetBtn = document.getElementById('btn-timer-reset');
+      let elapsedSec = 0;
+      let timerId = null;
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function renderTimer() {
+        display.innerHTML = formatTime(elapsedSec) + ' <span>/ 20:00</span>';
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          toggleBtn.textContent = 'ادامه تمرین';
+          toggleBtn.classList.remove('active');
+        } else {
+          toggleBtn.textContent = 'توقف';
+          toggleBtn.classList.add('active');
+          timerId = setInterval(() => {
+            elapsedSec += 1;
+            renderTimer();
+          }, 1000);
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        elapsedSec = 0;
+        toggleBtn.textContent = 'شروع تمرین';
+        toggleBtn.classList.remove('active');
+        renderTimer();
+      });
+
+      // Active TOC Highlight on Scroll
+      const links = Array.from(document.querySelectorAll('.toc-list a'));
+      const sections = links
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const id = '#' + entry.target.id;
+              links.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === id);
+              });
+            });
+          },
+          { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>
