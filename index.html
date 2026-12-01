@@ -13,37 +13,8 @@
 <body data-state="title">
 
   <div id="app-container">
-    <!-- Boot Startup Intro Splash -->
-    <div id="boot-splash-intro" class="boot-splash-overlay">
-      <div class="boot-splash-card">
-        <div class="boot-glitch-badge">⚡ CYBER ARCADE ENGINE</div>
-        <h1 class="boot-glitch-title" data-text="SHABGARD">SHABGARD</h1>
-        <div class="boot-sub">NEON HIGHWAY · گشت شبانه</div>
-        <div class="boot-divider"></div>
-        <div class="boot-team-chips">
-          <span>رسول استواری</span> • <span>احسان کاظمی</span> • <span>مریم ناظم‌سادات</span> • <span>هانیه کاویانی</span>
-        </div>
-        <div class="boot-course">پروژه پایان‌ترم درس مبانی بازی‌سازی رایانه‌ای</div>
-        <div class="boot-skip-hint">کلیک یا [ENTER] برای ورود سریع</div>
-      </div>
-    </div>
-
-    <!-- Race Launch Countdown Intro Overlay -->
-    <div id="race-intro-overlay" class="race-intro-overlay hidden">
-      <div class="intro-cluster">
-        <div id="intro-stage-title" class="intro-stage-pill">مرحله ۱: اتوبان نئو-توکیو</div>
-        <div class="traffic-lights-box">
-          <div class="traffic-light light-red" id="light-1"></div>
-          <div class="traffic-light light-yellow" id="light-2"></div>
-          <div class="traffic-light light-green" id="light-3"></div>
-        </div>
-        <div id="intro-countdown-val" class="intro-countdown-val">3</div>
-        <div class="intro-skip-hint">[SPACE] یا کلیک برای شروع سریع (Skip)</div>
-      </div>
-    </div>
-
     <!-- Main 60FPS Game Canvas with 3D wrapper -->
-    <div id="canvas-3d-wrapper" class="cam-3d-out">
+    <div id="canvas-3d-wrapper" class="cam-2d">
       <canvas id="game-canvas" tabindex="0"></canvas>
     </div>
 
@@ -77,7 +48,6 @@
             <span style="font-size:0.7rem; color:var(--text-dim)">مسافت: <span id="hud-dist-val" style="color:#fff; font-family:var(--font-arcade)">0.0 km</span></span>
           </div>
           <button id="btn-hud-cam" class="hud-pause-btn" tabindex="-1" aria-label="تغییر دوربین" style="margin-right: 8px;">🎥</button>
-          <button id="btn-hud-perf" class="hud-pause-btn" tabindex="-1" aria-label="حالت عملکرد توربو 60FPS" title="تغییر حالت گرافیک توربو / سبک (L)" style="margin-right: 6px;">⚡</button>
           <button id="btn-hud-pause" class="hud-pause-btn" tabindex="-1" aria-label="توقف">⏸</button>
         </div>
       </div>
@@ -189,21 +159,6 @@
       <div id="mission-popup-banner">🏆 مأموریت انجام شد!</div>
       <div id="police-alert-banner" style="display:none; position:absolute; top:20%; left:50%; transform:translateX(-50%); font-family:var(--font-persian); font-size:1.15rem; font-weight:900; background:linear-gradient(90deg, #ff0033, #0066ff); color:#fff; padding:8px 24px; border-radius:14px; box-shadow:0 0 25px rgba(255,0,50,0.8); z-index:10;">🚨 هشدار: گشت پلیس در تعقیب شماست!</div>
       <div id="speed-bomb-alert" style="display:none; position:absolute; top:25%; left:50%; transform:translateX(-50%); font-family:var(--font-arcade); font-size:1.3rem; font-weight:900; background:rgba(0,0,0,0.7); padding:6px 20px; border-radius:12px; border:1px solid red;">💣 BOMB: 10.0s</div>
-      <div id="serious-hazard-banner" class="serious-hazard-popup" style="display:none;"></div>
-
-      <!-- Serious Driving Live Telemetry Overlay -->
-      <div id="hud-serious-panel" class="hud-serious-overlay" style="display:none;">
-        <div class="serious-hud-card">
-          <div class="serious-hud-title">🌱 رانندگی سبز (ECO): <span id="hud-eco-val" style="color:#00ff88;">90%</span></div>
-          <div class="serious-bar-outer"><div id="hud-eco-bar" class="serious-bar-inner" style="width:90%;"></div></div>
-          <div id="hud-eco-status" class="serious-hud-sub">رانندگی بهینه و کم‌مصرف</div>
-        </div>
-
-        <div class="serious-hud-card">
-          <div class="serious-hud-title">⚡ آخرین عکس‌العمل: <span id="hud-last-reaction-ms" style="color:#00e5ff;">--</span></div>
-          <div id="hud-safe-distance-badge" class="safe-badge badge-safe">✅ مسیر پیش‌رو باز و ایمن است</div>
-        </div>
-      </div>
 
       <!-- Speedometer, Cyber Energy, Health & Nitro (Zero Overlap Cluster) -->
       <div class="hud-bottom-gauges">
@@ -250,312 +205,88 @@
     </div>
 
     <!-- Screen 1: Start / Main Menu -->
-    <div id="start-screen" class="screen-overlay start-screen-overlay">
-      <!-- High-Resolution Cyberpunk Highway Cover Backdrop -->
-      <div class="start-cover-backdrop">
-        <img src="assets/textures/start_cover.jpg" alt="Cyberpunk Highway Cover" class="start-cover-img">
-        <div class="start-cover-vignette"></div>
-      </div>
+    <div id="start-screen" class="screen-overlay">
+      <div class="menu-card">
+        <h1 class="game-title">SHABGARD</h1>
+        <p class="game-subtitle">NEON HIGHWAY · گشت شبانه</p>
 
-      <!-- High-Tech Cyber Top Bar with Ambient Badges -->
-      <header class="start-header-bar">
-        <div class="start-top-badge left-badge">
-          <span class="pulse-indicator"></span>
-          <span>اتوبان نئونی توکیو ۲۰۷۷ · سرور آنلاین</span>
+        <div class="stats-pill-container">
+          <div class="stat-pill">
+            <span class="label">سکه موجود</span>
+            <span id="menu-coins" class="value">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="label">بهترین رکورد</span>
+            <span id="menu-highscore" class="value">0</span>
+          </div>
         </div>
-        <div class="start-top-badge center-badge">
-          <span>🎓 پروژه تخصصی مبانی بازی‌سازی دانشگاه</span>
-        </div>
-        <div class="start-top-badge right-badge">
-          <span class="text-cyan">⚡ 60FPS TURBO ENGINE</span>
-        </div>
-      </header>
 
-      <!-- 3-Column Command Dashboard -->
-      <div class="start-dashboard">
+        <!-- Game Mode Selection -->
+        <span class="section-label">حالت مسابقه:</span>
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="one_way">یک‌طرفه</button>
+          <button class="mode-btn" data-mode="two_way">دو‌طرفه (امتیاز x2.5)</button>
+          <button class="mode-btn" data-mode="speed_bomb">بمب سرعت</button>
+        </div>
+
+        <!-- Weather / Atmosphere Selection -->
+        <span class="section-label">آب‌وهوا و فضا:</span>
+        <div class="weather-selector">
+          <button class="weather-btn active" data-weather="night">شب تاریک</button>
+          <button class="weather-btn" data-weather="rain">هوای بارانی</button>
+          <button class="weather-btn" data-weather="sunset">غروب آفتاب</button>
+        </div>
+
+        <!-- Cyber Quick Controls Box for Desktop -->
+        <div class="cyber-quick-controls">
+          <div class="quick-ctrl-title">🎮 کلیدهای کنترل نسخه ویندوز:</div>
+          <div class="quick-ctrl-tags">
+            <span class="ctrl-tag"><kbd>W</kbd> گاز</span>
+            <span class="ctrl-tag"><kbd>S</kbd> ترمز</span>
+            <span class="ctrl-tag"><kbd>A</kbd><kbd>D</kbd> فرمان</span>
+            <span class="ctrl-tag"><kbd>SPACE</kbd> نیتروژن</span>
+            <span class="ctrl-tag ctrl-tag-cyan"><kbd>SHIFT</kbd> اسلوموشن</span>
+            <span class="ctrl-tag ctrl-tag-green"><kbd>E</kbd> هک سایبری</span>
+          </div>
+        </div>
+
+        <button id="btn-play" class="btn-primary" data-start="true">
+          <span>شروع مسابقه</span>
+        </button>
+
+        <button id="btn-controls-guide" class="btn-secondary">
+          <span>🎮 راهنمای کامل کلیدها (Help)</span>
+        </button>
+
+        <button id="btn-garage" class="btn-secondary">
+          <span>گاراژ ماشین‌ها</span>
+        </button>
+
+        <button id="btn-missions" class="btn-secondary">
+          <span>مأموریت‌ها و چالش‌ها</span>
+        </button>
+
+        <button id="btn-settings" class="btn-secondary">
+          <span>تنظیمات سیستم</span>
+        </button>
+
+        <a href="gdd.html" id="btn-open-gdd" class="btn-secondary" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">
+          <span>📄 سند جامع طراحی بازی (GDD)</span>
+        </a>
+
+        <a href="presentation.html" id="btn-open-presentation" class="btn-secondary" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">
+          <span>🎤 متن ارائه ۲۰ دقیقه‌ای کلاس</span>
+        </a>
         
-        <!-- LEFT COLUMN: Vehicle Holo-Pod & Driver Career -->
-        <aside class="start-side-col start-col-left">
-          <!-- Card 1: Active Car Holo-Bay -->
-          <div class="dash-card vehicle-holo-card">
-            <div class="dash-card-header">
-              <span class="card-icon">🚗</span>
-              <div class="card-title-wrap">
-                <span class="card-title">خودروی فعال شما</span>
-                <span id="menu-car-class" class="card-subtitle text-cyan">Arcade Tuner</span>
-              </div>
-            </div>
-
-            <div class="holo-preview-wrap">
-              <div class="holo-grid-lines"></div>
-              <canvas id="menu-car-preview-canvas" width="280" height="150"></canvas>
-              <div id="menu-car-name" class="holo-car-title">Cyber Hatch</div>
-            </div>
-
-            <!-- Mini Car Specs -->
-            <div class="mini-specs-grid">
-              <div class="spec-row">
-                <span class="spec-lbl">سرعت بیشینه:</span>
-                <span id="menu-car-stat-speed" class="spec-val">220 km/h</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-lbl">شتاب:</span>
-                <span id="menu-car-stat-accel" class="spec-val">8.5</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-lbl">فرمان‌پذیری:</span>
-                <span id="menu-car-stat-handling" class="spec-val">8.0</span>
-              </div>
-              <div class="spec-row">
-                <span class="spec-lbl">نیتروژن:</span>
-                <span id="menu-car-stat-nitro" class="spec-val">7.0s</span>
-              </div>
-            </div>
-
-            <button id="btn-quick-garage" class="btn-side-action btn-cyan-glow">
-              <span>⚙️ ورود به گاراژ و تیونینگ</span>
-            </button>
+        <div class="menu-credits">
+          <div class="credits-team-label">👥 اعضای تیم توسعه (پروژه مبانی بازی‌سازی):</div>
+          <div class="credits-members-list">
+            <span class="member-chip"><span class="chip-avatar">👤</span> رسول استواری</span>
+            <span class="member-chip"><span class="chip-avatar">👤</span> احسان کاظمی</span>
+            <span class="member-chip"><span class="chip-avatar">👤</span> مریم ناظم‌سادات</span>
+            <span class="member-chip"><span class="chip-avatar">👤</span> هانیه کاویانی</span>
           </div>
-
-          <!-- Card 2: Driver Safety & Career Hub -->
-          <div class="dash-card career-holo-card">
-            <div class="dash-card-header">
-              <span class="card-icon">🎓</span>
-              <div class="card-title-wrap">
-                <span class="card-title">ارزیابی و کارنامه راننده</span>
-                <span class="card-subtitle text-green">سیستم تحلیل رانندگی جدی</span>
-              </div>
-            </div>
-
-            <div class="driver-grade-badge-wrap">
-              <div class="grade-symbol-box">A+</div>
-              <div class="grade-text-box">
-                <div class="grade-rank-title">راننده نخبه اتوبان</div>
-                <div class="grade-rank-sub">سنجش استانداردهای ترافیکی</div>
-              </div>
-            </div>
-
-            <div class="driver-metrics-list">
-              <div class="metric-item">
-                <span class="metric-lbl">میانگین عکس‌العمل:</span>
-                <span id="menu-stat-reaction" class="metric-val text-cyan">185 ms</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-lbl">رعایت فاصله ۲ ثانیه:</span>
-                <span id="menu-stat-distance" class="metric-val text-green">94%</span>
-              </div>
-              <div class="metric-item">
-                <span class="metric-lbl">رانندگی سبز و بهینه (ECO):</span>
-                <span id="menu-stat-eco" class="metric-val text-yellow">88%</span>
-              </div>
-            </div>
-
-            <button id="btn-menu-report" class="btn-side-action btn-green-glow">
-              <span>📋 مشاهده آخرین کارنامه تحلیلی</span>
-            </button>
-          </div>
-        </aside>
-
-        <!-- CENTER COLUMN: Main Race Hub & Game Mode Launcher -->
-        <main class="start-center-col">
-          <!-- Epic Animated Logo Container -->
-          <div class="menu-brand-header">
-            <img src="assets/logo.svg" alt="SHABGARD: Neon Highway" class="menu-main-logo">
-          </div>
-
-          <!-- Top Stats Bar -->
-          <div class="stats-pill-container">
-            <div class="stat-pill">
-              <span class="label">💰 سکه موجود:</span>
-              <span id="menu-coins" class="value">0</span>
-            </div>
-            <div class="stat-pill">
-              <span class="label">🏆 بهترین رکورد:</span>
-              <span id="menu-highscore" class="value">0</span>
-            </div>
-          </div>
-
-          <!-- Game Mode Selection -->
-          <div class="dash-section-box">
-            <div class="section-label-row">
-              <span class="section-label">🎮 انتخاب حالت مسابقه و آزمون:</span>
-            </div>
-            <div class="mode-selector">
-              <button class="mode-btn active" data-mode="one_way">یک‌طرفه</button>
-              <button class="mode-btn" data-mode="two_way">دو‌طرفه (امتیاز x2.5)</button>
-              <button class="mode-btn" data-mode="speed_bomb">بمب سرعت</button>
-              <button class="mode-btn mode-btn-serious" data-mode="serious_test" style="border-color:#00ff88; color:#00ff88; font-weight:700;">🎓 آزمون رانندگی جدی (Serious Game)</button>
-            </div>
-
-            <!-- Serious Mode Highlight Notice -->
-            <div id="serious-mode-notice" class="serious-notice-card" style="display:none;">
-              <div class="serious-notice-title">🎓 حالت اختصاصی بازی جدی (Serious Driving Game):</div>
-              <div class="serious-notice-desc">
-                این حالت علمی جهت سنجش زمان عکس‌العمل (Reaction Time)، رعایت قانون ۲ ثانیه فاصله طولی ایمن، ادراک خطرات ترافیکی و رانندگی سبز (Eco-Driving) با صدور کارنامه رسمی تحلیلی طراحی شده است.
-              </div>
-            </div>
-          </div>
-
-          <!-- Weather & Atmosphere Selection -->
-          <div class="dash-section-box">
-            <div class="section-label-row">
-              <span class="section-label">🌆 اتمسفر و شرایط محیطی:</span>
-            </div>
-            <div class="weather-selector">
-              <button class="weather-btn active" data-weather="night">شب تاریک</button>
-              <button class="weather-btn" data-weather="rain">هوای بارانی (خیس)</button>
-              <button class="weather-btn" data-weather="sunset">غروب آفتاب</button>
-            </div>
-          </div>
-
-          <!-- Big Pulsing Launch Button -->
-          <button id="btn-play" class="btn-primary btn-launch-pulse" data-start="true">
-            <span>🏁 شروع مسابقه بزرگ (SPACE)</span>
-          </button>
-
-          <!-- Desktop Quick Controls Cheat Sheet -->
-          <div class="cyber-quick-controls">
-            <div class="quick-ctrl-title">🎮 کلیدهای کنترل سریع کیبورد:</div>
-            <div class="quick-ctrl-tags">
-              <span class="ctrl-tag"><kbd>W</kbd> گاز</span>
-              <span class="ctrl-tag"><kbd>S</kbd> ترمز</span>
-              <span class="ctrl-tag"><kbd>A</kbd><kbd>D</kbd> فرمان</span>
-              <span class="ctrl-tag"><kbd>SPACE</kbd> نیتروژن</span>
-              <span class="ctrl-tag ctrl-tag-cyan"><kbd>SHIFT</kbd> اسلوموشن</span>
-              <span class="ctrl-tag ctrl-tag-green"><kbd>E</kbd> هک سایبری</span>
-            </div>
-          </div>
-
-          <!-- Grid of Secondary Navigation Actions -->
-          <div class="menu-action-grid">
-            <button id="btn-controls-guide" class="btn-secondary">
-              <span>🎮 راهنمای کامل (Help)</span>
-            </button>
-            <button id="btn-garage" class="btn-secondary">
-              <span>🚗 گاراژ ماشین‌ها</span>
-            </button>
-            <button id="btn-missions" class="btn-secondary">
-              <span>🎯 مأموریت‌ها</span>
-            </button>
-            <button id="btn-settings" class="btn-secondary">
-              <span>⚙️ تنظیمات</span>
-            </button>
-            <button id="btn-outro-view" class="btn-secondary btn-outro-action">
-              <span>🎬 تیتراژ و سازندگان</span>
-            </button>
-            <a href="gdd.html" id="btn-open-gdd" class="btn-secondary btn-gdd-action">
-              <span>📄 سند جامع بازی (GDD)</span>
-            </a>
-          </div>
-        </main>
-
-        <!-- RIGHT COLUMN: Missions, Track Intel & Team -->
-        <aside class="start-side-col start-col-right">
-          <!-- Card 1: Active Challenges & Bounties -->
-          <div class="dash-card missions-holo-card">
-            <div class="dash-card-header">
-              <span class="card-icon">🎯</span>
-              <div class="card-title-wrap">
-                <span class="card-title">مأموریت‌ها و جوایز فعال</span>
-                <span class="card-subtitle text-yellow">پاداش سکه اضافه</span>
-              </div>
-            </div>
-
-            <div id="menu-missions-list" class="mini-missions-container">
-              <div class="mini-mission-row">
-                <div class="mini-m-title-row">
-                  <span class="mini-m-name">سبقت میلی‌متری</span>
-                  <span class="mini-m-reward">+300 💰</span>
-                </div>
-                <div class="mini-m-desc">انجام ۳ سبقت نزدیک بدون برخورد</div>
-                <div class="mini-m-bar-outer"><div class="mini-m-bar-inner" style="width: 33%;"></div></div>
-              </div>
-
-              <div class="mini-mission-row">
-                <div class="mini-m-title-row">
-                  <span class="mini-m-name">سرعت مافوق‌صوت</span>
-                  <span class="mini-m-reward">+500 💰</span>
-                </div>
-                <div class="mini-m-desc">رسیدن به سرعت ۱۸۰ کیلومتر بر ساعت</div>
-                <div class="mini-m-bar-outer"><div class="mini-m-bar-inner" style="width: 65%;"></div></div>
-              </div>
-
-              <div class="mini-mission-row">
-                <div class="mini-m-title-row">
-                  <span class="mini-m-name">رانندگی ایمن و سبز</span>
-                  <span class="mini-m-reward">+400 💰</span>
-                </div>
-                <div class="mini-m-desc">پیمودن ۱۰۰۰ متر با نمره ECO بالای ۸۰٪</div>
-                <div class="mini-m-bar-outer"><div class="mini-m-bar-inner" style="width: 50%;"></div></div>
-              </div>
-            </div>
-
-            <button id="btn-quick-missions" class="btn-side-action btn-yellow-glow">
-              <span>🏆 مشاهده تمام چالش‌ها</span>
-            </button>
-          </div>
-
-          <!-- Card 2: Highway Radar & Road Intel -->
-          <div class="dash-card intel-holo-card">
-            <div class="dash-card-header">
-              <span class="card-icon">📡</span>
-              <div class="card-title-wrap">
-                <span class="card-title">رادار زنده اتوبان شبگرد</span>
-                <span class="card-subtitle text-cyan">گزارش ترافیک و آسفالت</span>
-              </div>
-            </div>
-
-            <div class="intel-items-list">
-              <div class="intel-row">
-                <span class="intel-lbl">وضعیت سطح آسفالت:</span>
-                <span id="menu-intel-road" class="intel-val text-cyan">خشک و پایدار (Grip 99%)</span>
-              </div>
-              <div class="intel-row">
-                <span class="intel-lbl">تراکم ترافیک شهری:</span>
-                <span id="menu-intel-traffic" class="intel-val text-yellow">متراکم / خودروهای هوشمند</span>
-              </div>
-              <div class="intel-row">
-                <span class="intel-lbl">سطح گشت نامحسوس:</span>
-                <span id="menu-intel-police" class="intel-val text-pink">پاترول فعال 🚨</span>
-              </div>
-              <div class="intel-row">
-                <span class="intel-lbl">نرخ رفرش فریم:</span>
-                <span class="intel-val text-green">۶۰ FPS پایدار</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 3: Academic Development Team -->
-          <div class="dash-card team-holo-card">
-            <div class="dash-card-header">
-              <span class="card-icon">👥</span>
-              <div class="card-title-wrap">
-                <span class="card-title">اعضای تیم توسعه بازی</span>
-                <span class="card-subtitle">پروژه درس مبانی بازی‌سازی</span>
-              </div>
-            </div>
-
-            <div class="team-mini-grid">
-              <div class="team-mini-member">
-                <span class="mem-role">هدایت فنی و موتور فیزیک:</span>
-                <span class="mem-name">رسول استواری</span>
-              </div>
-              <div class="team-mini-member">
-                <span class="mem-role">طراحی گیم‌پلی و ترافیک:</span>
-                <span class="mem-name">احسان کاظمی</span>
-              </div>
-              <div class="team-mini-member">
-                <span class="mem-role">طراحی رابط کاربری و صدا:</span>
-                <span class="mem-name">مریم ناظم‌سادات</span>
-              </div>
-              <div class="team-mini-member">
-                <span class="mem-role">گرافیک ماشین‌ها و جلوه‌ها:</span>
-                <span class="mem-name">هانیه کاویانی</span>
-              </div>
-            </div>
-          </div>
-        </aside>
-
+        </div>
       </div>
     </div>
 
@@ -664,10 +395,6 @@
           <span>شروع مجدد</span>
         </button>
 
-        <button id="btn-view-diagnostic-report" class="btn-primary" style="background:linear-gradient(135deg, #00b09b, #96c93d); border-color:#00ff88; box-shadow:0 0 18px rgba(0,255,136,0.35);">
-          <span>📋 مشاهده و چاپ کارنامه ارزیابی رانندگی (نسخه استاد)</span>
-        </button>
-
         <button id="btn-go-garage" class="btn-secondary">
           <span>رفتن به گاراژ و ارتقا</span>
         </button>
@@ -675,116 +402,6 @@
         <button id="btn-go-home" class="btn-secondary">
           <span>منوی اصلی</span>
         </button>
-      </div>
-    </div>
-
-    <!-- Screen 6: Academic Serious Driving Diagnostic Report (Printable) -->
-    <div id="serious-report-modal" class="screen-overlay hidden" style="z-index: 1000; overflow-y:auto; padding:20px 10px;">
-      <div class="menu-card diagnostic-report-sheet">
-        <!-- printable header -->
-        <div class="report-header">
-          <div class="report-university-badge">
-            <div class="uni-title">دانشگاه — دانشکده مهندسی کامپیوتر و فناوری اطلاعات</div>
-            <div class="course-title">پروژه پایان‌ترم درس مبانی بازی‌سازی رایانه‌ای</div>
-          </div>
-          <div class="report-main-title">
-            <h2>📋 کارنامه تخصصی ارزیابی رانندگی تدافعی و رفتار ترافیکی</h2>
-            <div class="report-subtitle">SafeDrive AI — Serious Driving Simulation & Telemetry Report</div>
-          </div>
-        </div>
-
-        <div class="report-meta-grid">
-          <div class="meta-item"><span>👤 ارزیابی‌شونده:</span> <strong id="rep-student-name">کاربر شبیه‌ساز</strong></div>
-          <div class="meta-item"><span>📅 تاریخ آزمون:</span> <strong id="rep-date">--</strong></div>
-          <div class="meta-item"><span>⏱️ مدت آزمون:</span> <strong id="rep-duration">--</strong></div>
-          <div class="meta-item"><span>🛣️ مسافت پیموده شده:</span> <strong id="rep-distance">--</strong></div>
-          <div class="meta-item"><span>🌦️ شرایط جوی:</span> <strong id="rep-weather">--</strong></div>
-          <div class="meta-item"><span>🚗 خودرو:</span> <strong id="rep-car-name">--</strong></div>
-        </div>
-
-        <div class="report-grade-banner">
-          <div class="grade-circle" id="rep-grade-badge">A+</div>
-          <div class="grade-info">
-            <div class="grade-score-row">نمره نهایی صلاحیت رانندگی: <span id="rep-final-score">94</span> از ۱۰۰</div>
-            <div class="grade-title-row" id="rep-rating-title">راننده فوق‌حرفه‌ای و تدافعی (Master Defensive Driver)</div>
-          </div>
-        </div>
-
-        <!-- 4 Core Competency Boxes -->
-        <div class="report-competency-grid">
-          <div class="comp-card">
-            <div class="comp-icon">⚡</div>
-            <div class="comp-title">زمان عکس‌العمل (Reaction Time)</div>
-            <div class="comp-val" id="rep-avg-reaction">310 ms</div>
-            <div class="comp-desc">استاندارد جهانی انسان سالم: ۲۵۰ تا ۴۵۰ میلی‌ثانیه</div>
-          </div>
-
-          <div class="comp-card">
-            <div class="comp-icon">📏</div>
-            <div class="comp-title">رعایت فاصله طولی (قانون ۲ ثانیه)</div>
-            <div class="comp-val" id="rep-safe-distance-pct">92%</div>
-            <div class="comp-desc" id="rep-stopping-calc">مسافت توقف فیزیکی در سرعت فعلی: 68 متر</div>
-          </div>
-
-          <div class="comp-card">
-            <div class="comp-icon">🎯</div>
-            <div class="comp-title">ادراک خطرات (Hazard Perception)</div>
-            <div class="comp-val" id="rep-hazard-rate">100%</div>
-            <div class="comp-desc" id="rep-hazards-count">۴ خطر از ۴ خطر پیش‌رو به موقع دفع شد</div>
-          </div>
-
-          <div class="comp-card">
-            <div class="comp-icon">🌱</div>
-            <div class="comp-title">شاخص رانندگی سبز (Eco-Driving)</div>
-            <div class="comp-val" id="rep-eco-score">88%</div>
-            <div class="comp-desc">کاهش ۱۸٪ مصرف سوخت و آلایندگی نسبت به رانندگی پرخاشگرانه</div>
-          </div>
-        </div>
-
-        <!-- Violations and Hazards Table -->
-        <div class="report-section-title">📊 لاگ رویدادهای ادراک خطر و خطاهای ترافیکی:</div>
-        <div class="report-table-wrap">
-          <table class="report-table">
-            <thead>
-              <tr>
-                <th>ردیف</th>
-                <th>رویداد / خطر ترافیکی</th>
-                <th>زمان عکس‌العمل</th>
-                <th>وضعیت</th>
-              </tr>
-            </thead>
-            <tbody id="rep-hazards-tbody">
-              <tr>
-                <td>۱</td>
-                <td>ترمز ناگهانی خودروی جلو</td>
-                <td>۳۱۰ میلی‌ثانیه</td>
-                <td><span style="color:#00ff88;">✅ دفع به‌موقع</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Academic Team & Supervisor Signatures -->
-        <div class="report-signatures">
-          <div class="sig-box">
-            <div class="sig-title">👥 اعضای تیم توسعه (پروژه مبانی بازی‌سازی):</div>
-            <div class="sig-names">رسول استواری • احسان کاظمی • مریم ناظم‌سادات • هانیه کاویانی</div>
-          </div>
-          <div class="sig-box">
-            <div class="sig-title">✍️ تاییدیه و نظر استاد محترم راهنما:</div>
-            <div class="sig-placeholder">محل امضا و نمره استاد: .......................................</div>
-          </div>
-        </div>
-
-        <!-- Modal Action Buttons (Hidden on Print) -->
-        <div class="report-actions no-print">
-          <button id="btn-print-report" class="btn-primary" style="background:linear-gradient(135deg, #00c6ff, #0072ff);">
-            <span>🖨️ چاپ رسمی کارنامه (Print / PDF)</span>
-          </button>
-          <button id="btn-close-report" class="btn-secondary">
-            <span>بستن کارنامه</span>
-          </button>
-        </div>
       </div>
     </div>
 
@@ -858,9 +475,6 @@
           <span id="stage-reward-coins" style="font-family:var(--font-arcade); color:var(--yellow-neon); font-size:1.4rem; font-weight:800;">+500 💰</span>
         </div>
         <button id="btn-next-stage" class="btn-primary" style="margin-bottom:10px;">ورود به مرحله بعد ▶</button>
-        <button id="btn-stage-outro" class="btn-primary hidden" style="margin-bottom:10px; background:linear-gradient(135deg, #ff0077, #7928ca); border-color:#ff0077; box-shadow:0 0 20px rgba(255,0,119,0.4);">
-          <span>🎬 تماشای تیتراژ پایانی و پیروزی بزرگ (Outro)</span>
-        </button>
         <button id="btn-endless-stage" class="btn-secondary">ادامه بی‌پایان در این مرحله ♾️</button>
       </div>
     </div>
@@ -920,82 +534,6 @@
       </div>
     </div>
 
-    <!-- Screen 9: Cinematic Outro & Hollywood Credits Roll Screen -->
-    <div id="game-outro-screen" class="screen-overlay hidden outro-screen-overlay">
-      <div class="cinematic-bar bar-top">
-        <div class="cinematic-bar-inner">
-          <span class="bar-tag">SHABGARD 2077</span>
-          <span class="bar-tag">MISSION ACCOMPLISHED</span>
-        </div>
-      </div>
-      <div class="cinematic-bar bar-bottom">
-        <div class="cinematic-bar-inner">
-          <span class="bar-tag">COMPUTER ENGINEERING DEPARTMENT</span>
-          <span class="bar-tag">100 FPS HYPER RASTERIZER</span>
-        </div>
-      </div>
-
-      <div class="outro-content-scroll">
-        <div class="outro-logo-glitch" data-text="SHABGARD">SHABGARD</div>
-        <div class="outro-subtitle">NEON HIGHWAY · گشت شبانه</div>
-
-        <div class="outro-epilogue-card">
-          <div class="epilogue-title">🏆 پایان مأموریت: اتوبان در امن و امان</div>
-          <p class="epilogue-text">
-            با مهارت استثنایی و واکنش‌های میلی‌ثانیه‌ای شما، تمامی پیچ‌وخم‌های اتوبان نئو-توکیو فتح شد و مأموریت خطیر گشت شبانه با پیروزی کامل به پایان رسید.
-          </p>
-        </div>
-
-        <div class="credits-section-title">👥 تیم توسعه و سازندگان (پروژه مبانی بازی‌سازی):</div>
-
-        <div class="credits-roll-grid">
-          <div class="credit-card">
-            <div class="credit-name">رسول استواری</div>
-            <div class="credit-role">مدیر فنی، معمار هسته موتور و سیستم بازی جدی</div>
-            <div class="credit-desc">GameEngine · SeriousDrivingManager · Bullet-Time & EMP · 100 FPS Engine</div>
-          </div>
-          <div class="credit-card">
-            <div class="credit-name">احسان کاظمی</div>
-            <div class="credit-role">مهندس فیزیک حرکتی، کنترل‌ها و استقرار دسکتاپ</div>
-            <div class="credit-desc">Physics Engine · 2-Second Rule · Controls · Electron Desktop & C# Launcher</div>
-          </div>
-          <div class="credit-card">
-            <div class="credit-name">مریم ناظم‌سادات</div>
-            <div class="credit-role">توسعه‌دهنده گرافیک رویه‌ای، ذرات و رابط کاربری</div>
-            <div class="credit-desc">Cyber UI & Telemetry Hub · Particle FX · Sprite Cropping · Diagnostic Sheet</div>
-          </div>
-          <div class="credit-card">
-            <div class="credit-name">هانیه کاویانی</div>
-            <div class="credit-role">مهندس هوش مصنوعی ترافیک، سنتز صوت و گیمیفیکیشن</div>
-            <div class="credit-desc">Anti-Overlap Traffic AI · Flanking Police · Web Audio Synthesizer · Garage & Missions</div>
-          </div>
-        </div>
-
-        <div class="credit-academic-box">
-          <div class="acad-title">دانشگاه — دانشکده مهندسی کامپیوتر و فناوری اطلاعات</div>
-          <div class="acad-sub">پروژه پایان‌ترم درس مبانی بازی‌سازی رایانه‌ای</div>
-          <div class="acad-mentor">تقدیم به استاد محترم و گرامی درس مبانی بازی‌سازی</div>
-        </div>
-
-        <div class="outro-tech-badges">
-          <span class="tech-badge">HTML5 Canvas2D</span>
-          <span class="tech-badge">Web Audio API Synth</span>
-          <span class="tech-badge">Zero Frameworks</span>
-          <span class="tech-badge">100 FPS Lock</span>
-          <span class="tech-badge">Electron Desktop</span>
-        </div>
-
-        <div class="outro-actions">
-          <button id="btn-outro-restart" class="btn-primary" style="min-width:180px;">
-            <span>🔁 بازی مجدد</span>
-          </button>
-          <button id="btn-outro-home" class="btn-secondary" style="min-width:180px;">
-            <span>🏠 بازگشت به منوی اصلی</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
   </div>
 
   <!-- Scripts in dependency order -->
@@ -1005,7 +543,6 @@
   <script src="js/cars.js"></script>
   <script src="js/traffic.js"></script>
   <script src="js/missions.js"></script>
-  <script src="js/serious-mode.js"></script>
   <script src="js/game.js"></script>
 
   <!-- Clear all stale caches and unregister service workers safely -->
